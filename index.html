@@ -58,6 +58,53 @@
       .hero{ text-align:center; }
       .hero h1{ margin:0; font-size:1.75rem; font-weight:800; line-height:1.3; }
       .hero .dates{ color:var(--gray); font-weight:600; font-size:1rem; margin-top:2px; }
+      .hero .dates.past{ color:var(--gold-dark); }
+
+      /* ---------- Day navigation (browse / edit past days) ---------- */
+      .daynav{ display:flex; align-items:stretch; justify-content:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
+      .daynav-btn{
+        min-width:48px; padding:4px 12px; border-radius:16px; cursor:pointer;
+        background:var(--card); border:2px solid var(--gold); color:var(--gold-dark);
+        font-size:1.35rem; font-weight:800; line-height:1;
+      }
+      .daynav-btn:disabled{ opacity:.35; cursor:default; box-shadow:none; }
+      .daynav-btn:disabled:active{ transform:none; }
+      .daynav-date{
+        border:2px solid var(--gold); border-radius:16px; background:var(--card);
+        color:var(--ink); font-weight:700; font-size:1rem; padding:4px 10px;
+        min-height:44px; max-width:200px; text-align:center; cursor:pointer;
+      }
+      .daynav-today{
+        padding:4px 16px; border-radius:16px; cursor:pointer;
+        background:var(--gold); border:2px solid var(--gold-dark); color:var(--ink);
+        font-size:1rem; font-weight:800;
+      }
+      /* Strip shown while browsing a past day: everything below belongs
+         to that day and edits land on it. */
+      .past-banner{
+        margin-top:14px; border-radius:var(--radius); padding:10px 12px; text-align:center;
+        background:var(--gold-light); border:3px solid var(--gold-dark); color:var(--ink);
+        font-size:1.05rem; font-weight:700;
+      }
+      .past-banner button{
+        margin-inline-start:8px; padding:2px 14px; border-radius:999px; cursor:pointer;
+        background:var(--gold); border:2px solid var(--gold-dark); color:var(--ink);
+        font-weight:800; font-size:.95rem; min-height:38px;
+      }
+      /* Missed-days alert: past days with nothing recorded for a girl */
+      .missed-banner{
+        margin-top:14px; border-radius:var(--radius); padding:12px;
+        background:var(--rose-light); border:3px solid var(--rose-dark); color:var(--ink);
+      }
+      .missed-banner .mb-title{ font-weight:800; font-size:1.08rem; color:var(--rose-dark); text-align:center; }
+      .missed-banner .mb-sub{ text-align:center; font-weight:600; font-size:.95rem; margin-top:2px; }
+      .missed-list{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
+      .missed-chip{
+        border-radius:999px; padding:6px 14px; cursor:pointer; min-height:40px;
+        background:var(--card); border:2px solid var(--rose-dark); color:var(--ink);
+        font-weight:700; font-size:.95rem;
+      }
+      .missed-chip .who{ color:var(--rose-dark); font-weight:800; }
 
       /* ---------- Girl cards (Android drawables: light fill, colored stroke) ---------- */
       .girls{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:26px; }
@@ -1025,7 +1072,7 @@
 
       /* ----- Raised surfaces: cards & panels get real depth ----- */
       .task, .reward, .panel, .note-card, .deduct-row, .deduct-balance,
-      .stat, .guide-card, .mp-prog, .mp-day, .praise,
+      .stat, .guide-card, .mp-prog, .mp-day, .praise, .past-banner, .missed-banner,
       .backup-box, .recovery, .mock{
         box-shadow:
           inset 0 1px 0 rgba(255,255,255,.85),
@@ -1113,7 +1160,7 @@
       }
 
       /* ----- Gold buttons: thick bottom edge + sheen ----- */
-      .btn-gold, .buy, .save-btn, .modal .cta, .tab.on{
+      .btn-gold, .buy, .save-btn, .modal .cta, .tab.on, .daynav-today, .past-banner button{
         background-image:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 55%);
         box-shadow:
           inset 0 1px 0 rgba(255,255,255,.65),
@@ -1122,7 +1169,8 @@
           0 9px 16px rgba(160,110,0,.30);
         transition:transform .09s ease, box-shadow .09s ease, background-color .15s ease, filter .15s ease;
       }
-      .btn-gold:active, .buy:active, .save-btn:active, .modal .cta:active, .tab.on:active{
+      .btn-gold:active, .buy:active, .save-btn:active, .modal .cta:active, .tab.on:active,
+      .daynav-today:active, .past-banner button:active{
         transform:translateY(4px) scale(.98);
         box-shadow:
           inset 0 1px 0 rgba(255,255,255,.5),
@@ -1138,7 +1186,7 @@
 
       /* ----- Soft / white buttons: cream bottom edge ----- */
       .btn-soft, .mini, .change-pin, .tab, .mom-back,
-      .emoji-pick button, .day-row, .fold-btn{
+      .emoji-pick button, .day-row, .fold-btn, .daynav-btn, .missed-chip{
         background-image:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
         box-shadow:
           inset 0 1px 0 rgba(255,255,255,.9),
@@ -1148,7 +1196,8 @@
       }
       .btn-soft:active, .mini:active, .change-pin:active, .tab:active,
       .mom-back:active,
-      .emoji-pick button:active, .day-row:active, .fold-btn:active{
+      .emoji-pick button:active, .day-row:active, .fold-btn:active,
+      .daynav-btn:active, .missed-chip:active{
         transform:translateY(3px);
         box-shadow:
           inset 0 1px 0 rgba(255,255,255,.7),
@@ -1456,7 +1505,17 @@
       <header class="hero">
         <h1>⭐ Ka ❤️ Ju ⭐</h1>
         <div class="dates" id="dateLine"></div>
+        <div class="daynav" aria-label="التنقل بين الأيام">
+          <button class="daynav-btn" id="dayPrev" type="button" aria-label="اليوم اللي قبله">❯</button>
+          <input class="daynav-date" type="date" id="dayPick" aria-label="اختاروا أي يوم" />
+          <button class="daynav-btn" id="dayNext" type="button" aria-label="اليوم اللي بعده">❮</button>
+          <button class="daynav-today hidden" id="dayToday" type="button">النهاردة ⭐</button>
+        </div>
       </header>
+
+      <div class="past-banner hidden" id="pastBanner" role="status"></div>
+
+      <div class="missed-banner hidden" id="missedBanner" role="alert"></div>
 
       <div class="install-pill-wrap hidden" id="installBar">
         <button class="install-pill" id="installBarBtn" type="button">📲 تثبيت</button>
@@ -2017,12 +2076,12 @@
       <div class="modal">
         <h2>🎉 في حاجات جديدة حلوة!</h2>
         <ul class="news-list">
+          <li>📅 بقى في اختيار تاريخ فوق جنب الاسم — ارجعوا لأي يوم فات (امبارح، الأسبوع اللي فات...) وشوفوا اتسجل فيه إيه للبنتين وعدّلوا فيه</li>
+          <li>🔔 ولو يوم عدّى من غير تسجيل، هيظهر تنبيه فوق بأيام التسجيل الناقصة — دوسة واحدة على اليوم ترجعكم ليه</li>
           <li>⭐ نجمة الصلاة بدري — صلّي قبل الوقت وخدي نجمة زيادة!</li>
           <li>🎁 الكنز الكبير — مكافآت جديدة كبيرة تستاهل التجميع</li>
           <li>🎮 ٤ ألعاب جديدة — صيد النجوم، فرقعة البالونات، الذاكرة، أطعمي الأرنب</li>
           <li>📩 ماما بقت تطلب كوبوناتها من بابا من صفحتها</li>
-          <li>📝 زر ملاحظة جنب اسم كل بنت</li>
-          <li>🖼️ التلوين بقى فيه صورة ملوّنة جاهزة نعمل زيها</li>
         </ul>
         <button class="cta" id="whatsNewClose" type="button">يلا نلعب! 🎉</button>
       </div>
@@ -2030,7 +2089,7 @@
 
     <script>
       "use strict";
-      const BUILD_ID = "2026.11.24-18";
+      const BUILD_ID = "2026.12.02-1";
       /* ================= Data — fresh start (decided 2026-11-21) =================
          All old progress data is wiped once and the app starts over: the data
          key moves to v2 and the old data + old sync-link keys are removed on
@@ -2726,6 +2785,48 @@
       function dateKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
       function appToday(){ var d = new Date(); if(d.getHours() < 3) d.setDate(d.getDate() - 1); return dateKey(d); }
       function todayKey(){ return appToday(); }
+      /* The day currently on screen. Starts on today; the date
+         navigation at the top moves it to any past day, and then the
+         girl cards, the task list, the checks and the daily note all
+         show — and edit — THAT day (balances stay cumulative, exactly
+         as before). Session-only UI state: a fresh open always lands
+         back on today. */
+      var viewDate = appToday();
+      function viewingToday(){ return viewDate === todayKey(); }
+      function parseKey(key){ var p = key.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+      function shiftKey(key, delta){ var d = parseKey(key); d.setDate(d.getDate() + delta); return dateKey(d); }
+      function setViewDate(key){
+        if(!key || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+        if(key > todayKey()) key = todayKey();
+        viewDate = key;
+        renderAll();
+      }
+      function fmtDateShort(key){
+        return new Intl.DateTimeFormat("ar-EG",{ weekday:"long", day:"numeric", month:"long" }).format(parseKey(key));
+      }
+      /* Days that went by with nothing recorded: a past day (never
+         today, never before the family's first recorded day, at most
+         30 days back) where a girl has no checked task and no events
+         at all. Drives the «أيام فاتت من غير تسجيل» alert on top. */
+      function missedDays(){
+        var first = null;
+        Object.keys(S.days).forEach(function(k){
+          var d = S.days[k]; if(!d) return;
+          var any = GIRL_KEYS.some(function(g){ var r = d[g]; return r && ((r.events && r.events.length) || (r.done && Object.keys(r.done).length)); });
+          if(any && (!first || k < first)) first = k;
+        });
+        if(!first) return [];
+        var start = shiftKey(todayKey(), -30); if(first > start) start = first;
+        var out = [];
+        for(var k = start; k < todayKey(); k = shiftKey(k, 1)){
+          var missing = GIRL_KEYS.filter(function(g){
+            var r = S.days[k] && S.days[k][g];
+            return !r || (!Object.keys(r.done || {}).length && !(r.events && r.events.length));
+          });
+          if(missing.length) out.push({ key:k, missing:missing });
+        }
+        return out;
+      }
       function nowTime(){ var d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); }
       function fmtTime(t){
         var p = t.split(":"); var h = parseInt(p[0],10); var m = p[1];
@@ -2908,7 +3009,7 @@
 
       /* ================= Core actions ================= */
       function toggleTask(girl, taskId, btnEl){
-        var key = todayKey();
+        var key = viewDate;
         var day = dayObj(key);
         var r = day[girl];
         var task = S.tasks.find(function(t){ return t.id === taskId; });
@@ -2954,8 +3055,14 @@
         }
 
         /* ---- check ---- */
+        /* Retroactive edits (a past day picked from the date
+           navigation) record the task, the twin bonus and the full-day
+           bonus on that day — but no surprise star and no early-prayer
+           star: both are about the live moment, not a day filled in
+           afterwards. */
+        var isToday = key === todayKey();
         var surpriseMsg = null;
-        if(Math.random() < 0.2){
+        if(isToday && Math.random() < 0.2){
           surpriseMsg = SECRET_MESSAGES[Math.floor(Math.random() * SECRET_MESSAGES.length)];
         }
         /* Early-prayer star: this task is one of the five prayers and
@@ -2963,7 +3070,7 @@
            checking it BEFORE that cutoff (wall-clock now vs the
            zero-padded "HH:MM" cutoff — string order is time order). */
         var earlyCutoff = prayerCutoff(task);
-        var earlyHit = !!(earlyCutoff && nowTime() < earlyCutoff);
+        var earlyHit = !!(isToday && earlyCutoff && nowTime() < earlyCutoff);
         r.done[taskId] = { time: nowTime(), surpriseStar: surpriseMsg ? 1 : 0, stars: task.stars, earlyStar: earlyHit ? 1 : 0 };
         S.balances[girl] += task.stars;
         logEvent(key, girl, "task", "خلصت: " + task.name, task.stars);
@@ -3416,17 +3523,59 @@
 
       /* ================= Rendering ================= */
       function renderDates(){
-        $("dateLine").textContent = fmtDateAr(todayKey());
+        var today = viewingToday();
+        $("dateLine").textContent = fmtDateAr(viewDate) + (today ? "" : " — يوم فات 📅");
+        $("dateLine").classList.toggle("past", !today);
+        $("dayPick").value = viewDate;
+        $("dayPick").max = todayKey();
+        $("dayNext").disabled = today;
+        $("dayToday").classList.toggle("hidden", today);
+        var pb = $("pastBanner");
+        if(today){ pb.classList.add("hidden"); pb.innerHTML = ""; }
+        else{
+          pb.classList.remove("hidden");
+          pb.innerHTML = "📅 إنتوا في <b>" + esc(fmtDateAr(viewDate)) + "</b> — المهام والعلامات اللي تحت بتاعة اليوم ده، وأي تعديل هيتسجل فيه." +
+            '<button type="button" id="pastTodayBtn">ارجعوا للنهاردة ⭐</button>';
+          $("pastTodayBtn").addEventListener("click", function(){ setViewDate(todayKey()); });
+        }
+        renderMissed();
       }
+      /* The missed-days alert: one tappable chip per unrecorded past
+         day — tapping jumps straight to that day so it can be filled
+         in. Hidden while browsing a past day (the past banner is the
+         guide there) and once every past day has something recorded. */
+      function renderMissed(){
+        var box = $("missedBanner");
+        if(!viewingToday()){ box.classList.add("hidden"); box.innerHTML = ""; return; }
+        var missed = missedDays();
+        if(!missed.length){ box.classList.add("hidden"); box.innerHTML = ""; return; }
+        box.classList.remove("hidden");
+        box.innerHTML = '<div class="mb-title">🔔 في أيام عدّت من غير تسجيل!</div>' +
+          '<div class="mb-sub">دوسوا على أي يوم وارجعوا سجّلوا اللي اتعمل فيه:</div>' +
+          '<div class="missed-list">' + missed.map(function(m){
+            var who = m.missing.length === 2 ? "جودي وكارما" : GIRLS[m.missing[0]].name;
+            return '<button class="missed-chip" type="button" data-day="' + m.key + '">📅 ' + esc(fmtDateShort(m.key)) + ' — <span class="who">ناقص: ' + who + "</span></button>";
+          }).join("") + "</div>";
+        box.querySelectorAll(".missed-chip").forEach(function(chip){
+          chip.addEventListener("click", function(){
+            setViewDate(chip.getAttribute("data-day"));
+            window.scrollTo({ top:0, behavior:"smooth" });
+          });
+        });
+      }
+      $("dayPrev").addEventListener("click", function(){ setViewDate(shiftKey(viewDate, -1)); });
+      $("dayNext").addEventListener("click", function(){ setViewDate(shiftKey(viewDate, 1)); });
+      $("dayToday").addEventListener("click", function(){ setViewDate(todayKey()); });
+      $("dayPick").addEventListener("change", function(){ setViewDate($("dayPick").value); });
       function renderGirls(){
-        var key = todayKey();
+        var key = viewDate;
         GIRL_KEYS.forEach(function(g){
           $("balNum-" + g).textContent = S.balances[g];
           var mine = tasksFor(g);
           var r = S.days[key] && S.days[key][g];
           var done = r ? mine.filter(function(t){ return !!r.done[t.id]; }).length : 0;
           $("today-" + g).textContent = "خلصت " + done + " من " + mine.length + " مهام";
-          $("starsToday-" + g).textContent = "نجوم النهاردة: +" + earnedOn(key, g);
+          $("starsToday-" + g).textContent = (viewingToday() ? "نجوم النهاردة: +" : "نجوم اليوم ده: +") + earnedOn(key, g);
           $("bar-" + g).style.width = (mine.length ? Math.round(done / mine.length * 100) : 0) + "%";
           $("card-" + g).classList.toggle("sel", currentGirl === g);
         });
@@ -3435,11 +3584,13 @@
         var strip = $("nowStrip");
         strip.className = "now-strip " + currentGirl;
         strip.innerHTML = "👇 بنعلّم دلوقتي لـ: " + cg.emoji + " <b>" + cg.name + "</b> — المهام والمكافآت اللي تحت باسمها هي";
-        $("tasksTitle").textContent = "📋 مهام اليوم — " + cg.name + " " + cg.emoji;
+        $("tasksTitle").textContent = viewingToday()
+          ? "📋 مهام اليوم — " + cg.name + " " + cg.emoji
+          : "📋 مهام " + fmtDateShort(viewDate) + " — " + cg.name + " " + cg.emoji;
         $("rewardsTitle").textContent = "🎁 مكافآت " + cg.name + " " + cg.emoji;
       }
       function renderTasks(){
-        var key = todayKey();
+        var key = viewDate;
         var girl = currentGirl;
         var mine = tasksFor(girl);
         var r = rec(key, girl);
@@ -3454,7 +3605,7 @@
           var earlyLine = "";
           if(cut){
             if(isDone && r.done[t.id].earlyStar) earlyLine = '<div class="tearly got">⭐ خدتي نجمة بدري!</div>';
-            else if(!isDone) earlyLine = '<div class="tearly">⭐ نجمة بدري لو خلّصتي قبل ' + fmtTime(cut) + '</div>';
+            else if(!isDone && viewingToday()) earlyLine = '<div class="tearly">⭐ نجمة بدري لو خلّصتي قبل ' + fmtTime(cut) + '</div>';
           }
           return '<div class="task' + (isDone ? " done" : "") + '">' +
             '<span class="ic">' + t.emoji + '</span>' +
@@ -5149,7 +5300,7 @@
       var noteGirl = "karma";
       var noteTimer = null;
       function noteHasToday(g){
-        var r = S.days[todayKey()] && S.days[todayKey()][g];
+        var r = S.days[viewDate] && S.days[viewDate][g];
         return !!(r && r.note && String(r.note).trim());
       }
       function renderNote(){
@@ -5165,7 +5316,7 @@
         });
       }
       function persistNote(){
-        var r = rec(todayKey(), noteGirl);
+        var r = rec(viewDate, noteGirl);
         r.note = $("noteEditText").value.trim();
         save();
         renderNote();
@@ -5173,8 +5324,10 @@
       function openNoteEditor(g){
         noteGirl = g;
         clearTimeout(noteTimer);
-        $("noteEditTitle").textContent = "📝 ملاحظتي عن اليوم — " + GIRLS[g].name + " " + GIRLS[g].emoji;
-        var r = S.days[todayKey()] && S.days[todayKey()][g];
+        $("noteEditTitle").textContent = viewingToday()
+          ? "📝 ملاحظتي عن اليوم — " + GIRLS[g].name + " " + GIRLS[g].emoji
+          : "📝 ملاحظة " + fmtDateShort(viewDate) + " — " + GIRLS[g].name + " " + GIRLS[g].emoji;
+        var r = S.days[viewDate] && S.days[viewDate][g];
         $("noteEditText").value = r && r.note ? r.note : "";
         $("noteEditSaved").textContent = "";
         $("noteOverlay").classList.add("open");
@@ -5196,7 +5349,7 @@
       $("noteEditDone").addEventListener("click", function(){
         var had = $("noteEditText").value.trim().length > 0;
         closeNoteEditor();
-        if(had) toast("اتحفظت ملاحظة اليوم 📝", "ملاحظة " + GIRLS[noteGirl].name + " بقت في سجل اليوم ✓");
+        if(had) toast("اتحفظت الملاحظة 📝", "ملاحظة " + GIRLS[noteGirl].name + (viewingToday() ? " بقت في سجل اليوم ✓" : " بقت في سجل " + fmtDateShort(viewDate) + " ✓"));
       });
       $("noteEditCancel").addEventListener("click", closeNoteEditor);
 
@@ -6635,7 +6788,7 @@
           fetch("sw.js", { method:"HEAD" }).then(function(r){
             var ct = r.headers.get("content-type") || "";
             if(r.ok && /javascript|ecmascript/.test(ct)){
-              navigator.serviceWorker.register("sw.js?u=2026.11.24-18", { updateViaCache: "none" }).catch(function(){});
+              navigator.serviceWorker.register("sw.js?u=2026.12.02-1", { updateViaCache: "none" }).catch(function(){});
             }
           }).catch(function(){});
         }catch(e){}
