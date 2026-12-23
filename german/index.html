@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.8</title>
-<meta name="german-version" content="3.8">
+<title>كتاب تدريبات ألماني الاحترافي v3.9</title>
+<meta name="german-version" content="3.9">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -313,7 +313,9 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
 .school-was img{max-height:42px;max-width:70px;object-fit:contain}
 .school-dlg{font-size:15px;line-height:1.75}
 @media print{
-  .school-sheet{filter:grayscale(1) contrast(1.06)}
+  body.print-bw .school-sheet{filter:grayscale(1) contrast(1.06)}
+  body.print-color .school-head{background:#0f766e!important;color:#fff!important}
+  body.print-color .school-meta span{background:#fdf3e0!important;border-color:#e3cfa3!important}
   .school-head{font-size:13pt;padding:2.2mm}
   .school-meta{font-size:10.5pt;margin:2.5mm 0 1mm}
   .school-sec{font-size:13pt;margin:4mm 0 1.8mm}
@@ -329,8 +331,12 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
 
 /* ===== v3.8 طباعة أبيض وأسود إجباري وتضييق الأسئلة ===== */
 /* المعاينة على الشاشة أبيض وأسود زي ما هتتطبع بالضبط */
-.printpreview{filter:grayscale(1) contrast(1.06);border-color:#bbb;padding:12px 10px}
-.printpreview .ux-sheet h1{font-size:18px;color:#000;margin:0 0 4px}
+.printpreview{padding:12px 10px}
+.printpreview.bw{filter:grayscale(1) contrast(1.06);border-color:#bbb}
+.printpreview.color .ux-sheet h1{color:#b03a2e}
+.printpreview.color .school-head{background:#0f766e}
+.printpreview.color .school-meta span{background:#fdf3e0;border-color:#e3cfa3}
+.printpreview .ux-sheet h1{font-size:18px;margin:0 0 4px}
 .printpreview .sheetlogo svg{width:44px;height:44px}
 .printpreview .ux-sub{font-size:13px;color:#333;margin-bottom:6px}
 .printpreview .ux-meta{font-size:13px;margin-bottom:8px}
@@ -345,8 +351,10 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
 @media print{
   @page{size:A4;margin:10mm}
   /* أبيض وأسود إجباري من التطبيق نفسه، مش من إعداد الطابعة */
-  #ux-print-area{filter:grayscale(1) contrast(1.06)}
-  #ux-print-area *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important;text-shadow:none!important}
+  body.print-bw #ux-print-area{filter:grayscale(1) contrast(1.06)}
+  body.print-bw #ux-print-area *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important;text-shadow:none!important}
+  body.print-color #ux-print-area{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-color .ux-sheet h1{color:#b03a2e!important}
   .ux-sheet .sheetlogo svg{width:12mm;height:12mm}
   .ux-sheet h1{font-size:17pt;margin:0 0 2mm}
   .ux-sheet .ux-sub{font-size:10.5pt;margin:0 0 3mm;color:#333!important}
@@ -361,8 +369,8 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
   .ux-answerline{height:6mm}
   .ux-answer-key h1{font-size:15pt}
   .ux-answer-key ol{font-size:10.5pt;line-height:1.55}
-  .ux-cert{border-color:#000!important}
-  .ux-cert h1{color:#000!important}
+  body.print-bw .ux-cert{border-color:#000!important}
+  body.print-bw .ux-cert h1{color:#000!important}
 }
 
 /* ===== v3.8 إصلاح تقسيم الصفحات: مفيش صفحة فيها سطر يتيم وباقيها فاضي ===== */
@@ -765,7 +773,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.8</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.9</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -1067,11 +1075,11 @@ function printQuestions(qs){
     image:q.slug?IMAGES[q.slug]||null:null};
   });
 }
-function printSet(kind,n,withAnswers){
+function printSet(kind,n,withAnswers){document.body.classList.toggle("print-color",!!PK.color);document.body.classList.toggle("print-bw",!PK.color);
   const set=(kind==="exam"?SETS.exams:SETS.practices).find(s=>s.number===n);
   UX.printSheet({title:set.title+" — كتاب تدريبات ألماني 🇩🇪",name:UX.askChildName(),withAnswers:withAnswers!==false,questions:printQuestions(set.questions)});
 }
-function printLesson(i,withAnswers){
+function printLesson(i,withAnswers){document.body.classList.toggle("print-color",!!PK.color);document.body.classList.toggle("print-bw",!PK.color);
   const l=DATA.lessons[i];
   UX.printSheet({title:l.name+" — كتاب تدريبات ألماني 🇩🇪",name:UX.askChildName(),withAnswers:withAnswers!==false,questions:printQuestions(l.questions)});
 }
@@ -1205,7 +1213,7 @@ function schoolSheetHTML(n,child,key){
 }
 
 /* الطباعة من قسم الطباعة بس: ضغط الرقم يفتح معاينة اللي هيتطبع، وطباعة الكل مرة واحدة */
-let PK={kind:"practice",n:1,key:false,type:"match"};
+let PK={kind:"practice",n:1,key:false,type:"match",color:true};
 let PV=null; /* المعاينة الحالية {title,units:[{title,questions}],key} */
 function printUnit(kind,n){
   if(kind==="school"){const st=schoolTest(n);return{title:st.title,questions:schoolQuestions(n),school:n}}
@@ -1232,7 +1240,7 @@ function printPicker(kind,n,key){
   const numBtns=PK.kind==="type"
     ?`<div class="allgrid">${TYPE_META.map(m=>`<button class="pickbtn" onclick="openPrintPreview('type','${m[0]}')">${m[2]} ${m[1]}<br><small>${(typeBank()[m[0]]||[]).length} سؤالًا</small></button>`).join("")}</div>`
     :`<div class="setgrid">${nums.map(m=>`<button class="setbtn" onclick="openPrintPreview('${PK.kind}',${m})"><span>${m}</span></button>`).join("")}</div>`;
-  $("#app").innerHTML=`${topBar("🖨️ الطباعة","اضغط الرقم وشوف اللي هيتطبع قبل ما تطبع · الطباعة أبيض وأسود")}
+  $("#app").innerHTML=`${topBar("🖨️ الطباعة","اضغط الرقم وشوف اللي هيتطبع، واختار ألوان أو أبيض وأسود قبل الطباعة")}
   <div class="sec">(1) اختر النوع</div>
   <div class="pickrow" style="grid-template-columns:1fr 1fr">
     <button class="pickbtn${PK.kind==="exam"?" sel":""}" onclick="printPicker('exam')">📝 اختبار</button>
@@ -1254,7 +1262,7 @@ function printPicker(kind,n,key){
 }
 function openPrintPreview(kind,n){
   const u=printUnit(kind,n);
-  PV={title:u.title,units:[u],key:PK.key,all:false};
+  PV={title:u.title,units:[u],key:PK.key,color:PK.color,all:false};
   renderPrintPreview();
 }
 function openPrintAll(kind){
@@ -1264,10 +1272,11 @@ function openPrintAll(kind){
   else if(kind==="lesson"){units=DATA.lessons.map(l=>({title:l.name,questions:l.questions}));title="كل الدروس"}
   else if(kind==="school"){units=SCHOOL_TESTS.map(t=>({title:"اختبار مدرسي "+t.n+" ("+t.ar+")",questions:schoolQuestions(t.n),school:t.n}));title="كل الاختبارات المدرسية"}
   else{const bank=typeBank();units=TYPE_META.map(m=>({title:"نوع: "+m[1],questions:(bank[m[0]]||[]).slice()}));title="كل الأنواع"}
-  PV={title:title,units:units,key:PK.key,all:true};
+  PV={title:title,units:units,key:PK.key,color:PK.color,all:true};
   renderPrintPreview();
 }
 function togglePreviewKey(v){if(PV){PV.key=v;PK.key=v;renderPrintPreview()}}
+function togglePreviewColor(v){if(PV){PV.color=v;PK.color=v;renderPrintPreview()}}
 function renderPrintPreview(){
   enterScreen("print-preview",()=>renderPrintPreview());
   const total=PV.units.reduce((a,u)=>a+u.questions.length,0);
@@ -1276,24 +1285,31 @@ function renderPrintPreview(){
   const sheets=PV.all
     ?`<div class="unitlist">${PV.units.map((u,i)=>`<div class="unitrow"><span>${i+1}. ${esc(u.title)}</span><small>${u.questions.length} سؤالًا</small></div>`).join("")}</div>
       <div class="sec">معاينة أول وحدة: ${esc(PV.units[0].title)}</div>
-      <div class="printpreview">${PV.units[0].school?schoolSheetHTML(PV.units[0].school,child,false):UX.buildPrintHTML({title:PV.units[0].title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(PV.units[0].questions)})}</div>`
-    :PV.units[0].school?`<div class="printpreview">${schoolSheetHTML(PV.units[0].school,child,PV.key)}</div>`
-    :`<div class="printpreview">${UX.buildPrintHTML({title:PV.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:PV.key,questions:printQuestions(PV.units[0].questions)})}</div>`;
+      <div class="printpreview ${PV.color?"color":"bw"}">${PV.units[0].school?schoolSheetHTML(PV.units[0].school,child,false):UX.buildPrintHTML({title:PV.units[0].title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(PV.units[0].questions)})}</div>`
+    :PV.units[0].school?`<div class="printpreview ${PV.color?"color":"bw"}">${schoolSheetHTML(PV.units[0].school,child,PV.key)}</div>`
+    :`<div class="printpreview ${PV.color?"color":"bw"}">${UX.buildPrintHTML({title:PV.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:PV.key,questions:printQuestions(PV.units[0].questions)})}</div>`;
   $("#app").innerHTML=`${topBar("👀 معاينة الطباعة","ده اللي هيتطبع بالضبط")}
   <div class="printsummary">هيتطبع: ${esc(PV.title)} · الطفلة: ${esc(child)}<br>${PV.units.length} وحدة · ${total} سؤالًا · حوالي ${pages} صفحة A4${PV.key?" + مفتاح إجابات المعلم في الآخر":""}</div>
+  <div class="sec">الطباعة ألوان ولا أبيض وأسود؟</div>
+  <div class="keyrow">
+    <button class="pickbtn${PV.color?" sel":""}" onclick="togglePreviewColor(true)">🎨 ألوان</button>
+    <button class="pickbtn${!PV.color?" sel":""}" onclick="togglePreviewColor(false)">⬛⬜ أبيض وأسود</button>
+  </div>
   <div class="sec">مفتاح الإجابات للمعلم</div>
   <div class="keyrow">
     <button class="pickbtn${!PV.key?" sel":""}" onclick="togglePreviewKey(false)">ورقة أسئلة بس</button>
     <button class="pickbtn${PV.key?" sel":""}" onclick="togglePreviewKey(true)">🔑 ورقة + مفتاح إجابات</button>
   </div>
   ${sheets}
-  <button class="bigbtn train" onclick="doPrintPreview()">🖨️ اطبع دلوقتي (${total} سؤالًا)</button>
+  <button class="bigbtn train" onclick="doPrintPreview()">🖨️ اطبع دلوقتي ${PV.color?"🎨 ألوان":"⬛⬜ أبيض وأسود"} (${total} سؤالًا)</button>
   <div style="height:12px"></div>
   <button class="bigbtn ghost" onclick="printPicker()">→ رجوع لاختيار الطباعة</button>`;
   window.scrollTo(0,0);
 }
 function doPrintPreview(){
   if(!PV)return;
+  document.body.classList.toggle("print-color",!!PV.color);
+  document.body.classList.toggle("print-bw",!PV.color);
   const child=currentChild().name;
   let html=PV.units.map(u=>`<div class="ux-unit">${u.school?schoolSheetHTML(u.school,child,false):UX.buildPrintHTML({title:u.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(u.questions)})}</div>`).join("");
   if(PV.key){
@@ -1865,7 +1881,7 @@ function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.8";
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.9";
   if(isIOSDevice()&&isSafariBrowser()){
     box.innerHTML=`<b>📱 تثبيت الألماني على الآيفون من Safari:</b><br>١. اضغط زر <b>المشاركة ⬆️</b> تحت في Safari.<br>٢. انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b> ➕.<br>٣. الاسم هيبقى <b>«ألماني جودي وكارما»</b> بأيقونة الدب 🐻، اضغط <b>«إضافة»</b> فوق.<br>٤. هيظهر الشورت كت على الشاشة الرئيسية ويفتح كتطبيق لوحده.<span class="linktext" dir="ltr">${link}</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
   }else if(isIOSDevice()){
@@ -1876,7 +1892,7 @@ function showInstallHelp(){
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function copyGermanLink(btn){
-  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.8";
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.9";
   let ok=false;
   try{await navigator.clipboard.writeText(link);ok=true;}catch(e){
     try{const ta=document.createElement("textarea");ta.value=link;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e2){}
