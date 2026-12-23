@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.6</title>
-<meta name="german-version" content="3.6">
+<title>كتاب تدريبات ألماني الاحترافي v3.7</title>
+<meta name="german-version" content="3.7">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,7 +269,7 @@ body[data-theme="dark"] .childcard.karma{background:#2e2413}
 .typecard b{font-size:19px;line-height:1.3}
 .typecard small{font-size:14px;color:#5b6b6b;line-height:1.5}
 
-/* ===== v3.6 معاينة الطباعة وطباعة الكل ===== */
+/* ===== v3.7 معاينة الطباعة وطباعة الكل ===== */
 .printpreview{background:#fff;color:#000;border:3px solid #e7ddc4;border-radius:18px;padding:18px 14px;margin:12px 0;box-shadow:0 6px 18px rgba(90,60,10,.10);text-align:right}
 .printpreview .ux-sheet h1{font-size:21px;text-align:center;margin:0 0 8px;color:#173a3a}
 .printpreview .sheetlogo{text-align:center}
@@ -292,7 +292,7 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
 .allgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 20px}
 @media print{.ux-unit{break-before:page}.ux-unit:first-child{break-before:auto}}
 
-/* ===== v3.6 ورقة الاختبار المدرسي: صفحة واحدة مليانة أبيض وأسود ===== */
+/* ===== v3.7 ورقة الاختبار المدرسي: صفحة واحدة مليانة أبيض وأسود ===== */
 .school-sheet{background:#fff;color:#000;text-align:left;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
 .school-head{background:#000;color:#fff;text-align:center;font-weight:800;font-size:15px;line-height:1.35;padding:6px 8px;border-radius:4px}
 .school-meta{display:flex;gap:6px;margin:8px 0 4px;font-size:12px;font-weight:700}
@@ -324,7 +324,7 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
   .school-dlg{font-size:12pt;line-height:1.65}
 }
 
-/* ===== v3.6 طباعة أبيض وأسود إجباري وتضييق الأسئلة ===== */
+/* ===== v3.7 طباعة أبيض وأسود إجباري وتضييق الأسئلة ===== */
 /* المعاينة على الشاشة أبيض وأسود زي ما هتتطبع بالضبط */
 .printpreview{filter:grayscale(1) contrast(1.06);border-color:#bbb;padding:12px 10px}
 .printpreview .ux-sheet h1{font-size:18px;color:#000;margin:0 0 4px}
@@ -361,6 +361,69 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
   .ux-cert{border-color:#000!important}
   .ux-cert h1{color:#000!important}
 }
+
+/* ===== v3.7 إصلاح تقسيم الصفحات: مفيش صفحة فيها سطر يتيم وباقيها فاضي ===== */
+@media print{
+  @page{size:A4;margin:8mm}
+  /* الوحدات تتعبى ورا بعضها في نفس الصفحة بلا فاصل صفحة إجباري */
+  .ux-unit{break-before:auto!important;break-inside:auto;border-top:2.2px solid #000;padding-top:3mm;margin-top:4mm}
+  .ux-unit:first-child{border-top:0;padding-top:0;margin-top:0}
+  /* مفتاح الإجابات يكمل في نفس الصفحة لو فيه مكان */
+  .ux-answer-key{break-before:auto!important;border-top:2.2px solid #000;margin-top:4mm;padding-top:2.5mm}
+  .ux-answer-key h1{font-size:13pt;margin:0 0 2mm}
+  .ux-answer-key ol{font-size:10pt;line-height:1.4;margin:0;padding-inline-start:7mm}
+  .ux-answer-key h2{break-after:avoid}
+  /* أسئلة عامة مضغوطة وواضحة، والعنوان ما يتسابش يتيم آخر الصفحة */
+  .ux-sheet h1{font-size:15pt;margin:0 0 1.2mm;break-after:avoid}
+  .ux-sheet .sheetlogo svg{width:9mm;height:9mm}
+  .ux-sheet .ux-sub{font-size:9.5pt;margin:0 0 2mm}
+  .ux-meta{font-size:9.5pt;margin-bottom:2.5mm}
+  .ux-q{margin:0 0 2.2mm;font-size:11pt;line-height:1.35}
+  .ux-q .ux-qhead{margin-bottom:.6mm;break-after:avoid}
+  .ux-q img{max-height:13mm;max-width:32mm;margin:.6mm 0}
+  .ux-opts{gap:1.6mm 6mm}
+  .ux-opts label{font-size:11pt}
+  .ux-answerline{height:5mm}
+  /* الاختبار المدرسي كله صفحة واحدة حتى مع هوامش طباعة الهاتف */
+  .school-sheet{break-inside:avoid}
+  .school-head{font-size:11.5pt;padding:1.6mm;line-height:1.25}
+  .school-meta{font-size:9.5pt;margin:1.8mm 0 .6mm}
+  .school-meta span{padding:.8mm 2mm}
+  .school-sec{font-size:12pt;margin:2.6mm 0 1.2mm;break-after:avoid}
+  .school-sec small{font-size:9.5pt}
+  .sv-row{min-height:8.6mm;font-size:11.5pt;gap:2.5mm}
+  .sv-row img{max-height:8.2mm;max-width:15mm}
+  .sv-box{width:5.4mm;height:5.4mm}
+  .school-erg{font-size:11.5pt;gap:1.4mm 8mm}
+  .school-was{min-height:9.4mm;font-size:11pt}
+  .school-was img{max-height:8.8mm;max-width:16mm}
+  .school-dlg{font-size:11pt;line-height:1.5}
+}
+
+@media print{
+  .ux-q{margin:0 0 1.8mm}
+  .ux-q img{max-height:11mm;max-width:28mm}
+  .ux-answer-key ol{columns:3;column-gap:8mm;font-size:9.5pt;line-height:1.35}
+  .ux-answer-key li{break-inside:avoid}
+}
+
+@media print{
+  .school-sec{margin:3.4mm 0 1.6mm}
+  .sv-row{min-height:10mm}
+  .sv-row img{max-height:9.6mm}
+  .school-was{min-height:11mm}
+  .school-was img{max-height:10.4mm}
+  .school-dlg{font-size:11.5pt;line-height:1.62}
+}
+
+@media print{
+  .ux-q{margin:0 0 1.5mm;font-size:10.8pt}
+  .ux-q img{max-height:10mm;max-width:26mm}
+  .ux-opts label{font-size:10.8pt}
+  .ux-answerline{height:4.6mm}
+}
+
+@media print{ .ux-unit{zoom:.93} .school-sheet{zoom:1.075} }
 .typecard .best{font-size:13px;font-weight:900;color:#b45309}
 .typecard .row{display:flex;gap:8px;margin-top:auto}
 .typecard .row button{flex:1;min-height:52px;border-radius:14px;border:0;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:#0f766e;color:#fff}
@@ -699,7 +762,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.6</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.7</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -1010,7 +1073,7 @@ function printLesson(i,withAnswers){
   UX.printSheet({title:l.name+" — كتاب تدريبات ألماني 🇩🇪",name:UX.askChildName(),withAnswers:withAnswers!==false,questions:printQuestions(l.questions)});
 }
 
-/* ===== v3.6 اختبارات مدرسية زي المدرسة (Deutsch-Wiederholung) ===== */
+/* ===== v3.7 اختبارات مدرسية زي المدرسة (Deutsch-Wiederholung) ===== */
 const SCHOOL_TESTS=[
  {n:1,range:"von A bis H",ar:"من A إلى H",lessons:["A-B","C-D","E-F","G-H"]},
  {n:2,range:"von I bis P",ar:"من I إلى P",lessons:["I-J","K-L","M-N","O-P"]},
@@ -1149,10 +1212,11 @@ function printUnit(kind,n){
   return{title:set.title,questions:set.questions};
 }
 function estPages(units,withKey){
-  let pages=0;
-  for(const u of units)pages+=u.school?1:Math.max(1,Math.ceil(u.questions.length/7));
-  if(withKey){const total=units.reduce((a,u)=>a+u.questions.length,0);pages+=Math.max(1,Math.ceil(total/45))}
-  return pages;
+  let q=0,school=0;
+  for(const u of units){if(u.school)school++;else q+=u.questions.length}
+  let pages=school+Math.ceil(q/8);
+  if(withKey){const total=units.reduce((a,u)=>a+u.questions.length,0);pages+=Math.ceil(total/55)}
+  return Math.max(1,pages);
 }
 function printPicker(kind,n,key){
   enterScreen("print",()=>printPicker());
@@ -1796,11 +1860,11 @@ function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.6</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
+  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.7</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function copyGermanLink(btn){
-  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.6";
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.7";
   let ok=false;
   try{await navigator.clipboard.writeText(link);ok=true;}catch(e){}
   if(!ok){
