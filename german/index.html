@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.4</title>
-<meta name="german-version" content="3.4">
+<title>كتاب تدريبات ألماني الاحترافي v3.5</title>
+<meta name="german-version" content="3.5">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,7 +269,7 @@ body[data-theme="dark"] .childcard.karma{background:#2e2413}
 .typecard b{font-size:19px;line-height:1.3}
 .typecard small{font-size:14px;color:#5b6b6b;line-height:1.5}
 
-/* ===== v3.4 معاينة الطباعة وطباعة الكل ===== */
+/* ===== v3.5 معاينة الطباعة وطباعة الكل ===== */
 .printpreview{background:#fff;color:#000;border:3px solid #e7ddc4;border-radius:18px;padding:18px 14px;margin:12px 0;box-shadow:0 6px 18px rgba(90,60,10,.10);text-align:right}
 .printpreview .ux-sheet h1{font-size:21px;text-align:center;margin:0 0 8px;color:#173a3a}
 .printpreview .sheetlogo{text-align:center}
@@ -291,6 +291,76 @@ body[data-theme="dark"] .childcard.karma{background:#2e2413}
 body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#e8f2ef}
 .allgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 20px}
 @media print{.ux-unit{break-before:page}.ux-unit:first-child{break-before:auto}}
+
+/* ===== v3.5 ورقة الاختبار المدرسي: صفحة واحدة مليانة أبيض وأسود ===== */
+.school-sheet{background:#fff;color:#000;text-align:left;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
+.school-head{background:#000;color:#fff;text-align:center;font-weight:800;font-size:15px;line-height:1.35;padding:6px 8px;border-radius:4px}
+.school-meta{display:flex;gap:6px;margin:8px 0 4px;font-size:12px;font-weight:700}
+.school-meta span{background:#eee;border:1px solid #ccc;padding:3px 8px}
+.school-meta .nm{flex:3}.school-meta .kl{flex:1.4}.school-meta .jr{flex:.5;text-align:center}
+.school-sec{font-weight:900;text-decoration:underline;font-size:16px;margin:12px 0 6px}
+.school-sec small{font-weight:700;text-decoration:none;font-size:13px}
+.school-verbinde{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.sv-row{display:flex;align-items:center;gap:10px;min-height:40px;font-size:16px}
+.sv-img{justify-content:flex-end}
+.sv-row img{max-height:38px;max-width:64px;object-fit:contain}
+.sv-box{display:inline-block;width:24px;height:24px;border:2px solid #000;flex:none}
+.school-erg{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
+.school-was{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:15px}
+.school-was img{max-height:42px;max-width:70px;object-fit:contain}
+.school-dlg{font-size:15px;line-height:1.75}
+@media print{
+  .school-sheet{filter:grayscale(1) contrast(1.06)}
+  .school-head{font-size:13pt;padding:2.2mm}
+  .school-meta{font-size:10.5pt;margin:2.5mm 0 1mm}
+  .school-sec{font-size:13pt;margin:4mm 0 1.8mm}
+  .school-sec small{font-size:10.5pt}
+  .sv-row{min-height:11mm;font-size:12.5pt}
+  .sv-row img{max-height:10.5mm;max-width:18mm}
+  .sv-box{width:6.5mm;height:6.5mm;border:1.6px solid #000}
+  .school-erg{font-size:12.5pt;gap:2mm 10mm}
+  .school-was{min-height:12mm;font-size:12pt}
+  .school-was img{max-height:11mm;max-width:20mm}
+  .school-dlg{font-size:12pt;line-height:1.65}
+}
+
+/* ===== v3.5 طباعة أبيض وأسود إجباري وتضييق الأسئلة ===== */
+/* المعاينة على الشاشة أبيض وأسود زي ما هتتطبع بالضبط */
+.printpreview{filter:grayscale(1) contrast(1.06);border-color:#bbb;padding:12px 10px}
+.printpreview .ux-sheet h1{font-size:18px;color:#000;margin:0 0 4px}
+.printpreview .sheetlogo svg{width:44px;height:44px}
+.printpreview .ux-sub{font-size:13px;color:#333;margin-bottom:6px}
+.printpreview .ux-meta{font-size:13px;margin-bottom:8px}
+.printpreview .ux-q{margin:0 0 10px;font-size:14px;border-bottom:1px dashed #ccc;padding-bottom:8px}
+.printpreview .ux-qhead{margin-bottom:3px}
+.printpreview .ux-q img{max-height:64px;max-width:150px;margin:3px 0}
+.printpreview .ux-opts{gap:5px 16px}
+.printpreview .ux-answerline{height:24px}
+.printpreview .ux-answer-key{border-top:3px solid #000;margin-top:12px;padding-top:8px}
+.printpreview .ux-answer-key h1{font-size:16px}
+.printpreview .ux-answer-key ol{font-size:13px;line-height:1.7}
+@media print{
+  @page{size:A4;margin:10mm}
+  /* أبيض وأسود إجباري من التطبيق نفسه، مش من إعداد الطابعة */
+  #ux-print-area{filter:grayscale(1) contrast(1.06)}
+  #ux-print-area *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important;text-shadow:none!important}
+  .ux-sheet .sheetlogo svg{width:12mm;height:12mm}
+  .ux-sheet h1{font-size:17pt;margin:0 0 2mm}
+  .ux-sheet .ux-sub{font-size:10.5pt;margin:0 0 3mm;color:#333!important}
+  .ux-meta{font-size:10.5pt;margin-bottom:4mm;gap:6mm}
+  .ux-meta span{padding-bottom:1.2mm}
+  .ux-q{margin:0 0 3mm;font-size:11.5pt}
+  .ux-q .ux-qhead{margin-bottom:1mm}
+  .ux-q img{max-height:16mm;max-width:38mm;margin:1mm 0}
+  .ux-opts{gap:2.2mm 7mm}
+  .ux-opts label{font-size:11.5pt}
+  .ux-opts .box{width:4mm;height:4mm;border:1.4px solid #000!important}
+  .ux-answerline{height:6mm}
+  .ux-answer-key h1{font-size:15pt}
+  .ux-answer-key ol{font-size:10.5pt;line-height:1.55}
+  .ux-cert{border-color:#000!important}
+  .ux-cert h1{color:#000!important}
+}
 .typecard .best{font-size:13px;font-weight:900;color:#b45309}
 .typecard .row{display:flex;gap:8px;margin-top:auto}
 .typecard .row button{flex:1;min-height:52px;border-radius:14px;border:0;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:#0f766e;color:#fff}
@@ -629,7 +699,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.4</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.5</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -665,7 +735,12 @@ function setsSection(kind){
   S=null;
   const isExam=kind==="exam";
   const sets=isExam?SETS.exams:SETS.practices;
+  const schoolHTML=isExam?`<div class="sec">🏫 اختبارات مدرسية زي المدرسة</div>
+  <div class="setgrid">${SCHOOL_TESTS.map(t=>{const b=bestResult("اختبار مدرسي "+t.n+" ("+t.ar+")");
+    return `<button class="setbtn${b?" done":""}" onclick="startSchool(${t.n})"><span>${t.n}</span><small style="display:block;font-size:11px">${esc(t.ar)}</small>${b?`<span class="score">⭐ ${b.score}/${b.total}</span>`:""}</button>`}).join("")}</div>
+  <div class="sec">📝 اختبارات الكتاب</div>`:"";
   $("#app").innerHTML=`${topBar(isExam?"📝 اختبارات":"🎯 تدريبات",(isExam?"اختبار":"تدريب")+" 1 إلى 30 · كل واحد 20 سؤالًا · اضغط الرقم للبدء")}
+  ${schoolHTML}
   <button class="bigbtn ghost" onclick="typesSection('${kind}')">${isExam?"🧪 اختبارات حسب النوع":"🎯 تدريبات حسب النوع"} (16 نوعًا)</button>
   <div class="setgrid">${sets.map(set=>{const b=bestResult(set.title);
     return `<button class="setbtn${b?" done":""}" onclick="startSet('${kind}',${set.number})"><span>${set.number}</span>${b?`<span class="score">⭐ ${b.score}/${b.total}</span>`:""}</button>`}).join("")}</div>
@@ -934,10 +1009,140 @@ function printLesson(i,withAnswers){
   const l=DATA.lessons[i];
   UX.printSheet({title:l.name+" — كتاب تدريبات ألماني 🇩🇪",name:UX.askChildName(),withAnswers:withAnswers!==false,questions:printQuestions(l.questions)});
 }
+
+/* ===== v3.5 اختبارات مدرسية زي المدرسة (Deutsch-Wiederholung) ===== */
+const SCHOOL_TESTS=[
+ {n:1,range:"von A bis H",ar:"من A إلى H",lessons:["A-B","C-D","E-F","G-H"]},
+ {n:2,range:"von I bis P",ar:"من I إلى P",lessons:["I-J","K-L","M-N","O-P"]},
+ {n:3,range:"von Q bis Z",ar:"من Q إلى Z",lessons:["Q-R","S-T","U-V-W","X-Y-Z"]},
+ {n:4,range:"Ä Ö Ü ß + Aussprache",ar:"الحروف الخاصة والنطق",lessons:["Ä-Ö-Ü-ß","Aussprache"]},
+ {n:5,range:"Begrüßungen + Review",ar:"التحيات والمراجعة",lessons:["Begrüßungen und Dialog","Review"]},
+ {n:6,range:"von A bis P",ar:"من A إلى P",lessons:["A-B","C-D","E-F","G-H","I-J","K-L","M-N","O-P"]},
+ {n:7,range:"von Q bis Review",ar:"من Q إلى المراجعة",lessons:["Q-R","S-T","U-V-W","X-Y-Z","Ä-Ö-Ü-ß","Aussprache","Begrüßungen und Dialog","Review"]},
+ {n:8,range:"Alles (A bis Review)",ar:"الكل من A إلى المراجعة",lessons:["A-B","C-D","E-F","G-H","I-J","K-L","M-N","O-P","Q-R","S-T","U-V-W","X-Y-Z","Ä-Ö-Ü-ß","Aussprache","Begrüßungen und Dialog","Review"]}
+];
+const SCHOOL_DIALOGS=[
+ {bank:["Tschüss","Super","Guten Tag"],lines:[["A","Guten Tag !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Tschüss !"],["A",null," !"]],answers:["Guten Tag","Super","Tschüss"]},
+ {bank:["Guten Morgen","gut","Auf Wiedersehen"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null,", danke !"],["A","Auf Wiedersehen !"],["B",null," !"]],answers:["Guten Morgen","gut","Auf Wiedersehen"]},
+ {bank:["Guten Abend","Super","Gute Nacht"],lines:[["A","Guten Abend !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Gute Nacht !"],["B",null," !"]],answers:["Guten Abend","Super","Gute Nacht"]},
+ {bank:["Hallo","schlecht","Tschüss"],lines:[["A","Hallo !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null," ."],["A","Tschüss !"],["B",null," !"]],answers:["Hallo","schlecht","Tschüss"]}
+];
+function schoolSeedRand(seed){let x=seed*2654435761%4294967296;return()=>{x=(x*1664525+1013904223)%4294967296;return x/4294967296}}
+function schoolShuffle(a,rand){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let _schoolBank=null;
+function schoolBank(){
+  if(_schoolBank)return _schoolBank;
+  const map={};
+  const add=q=>{
+    const m=/^(Der|Die|Das) ([A-ZÄÖÜ][\wäöüß-]*)$/.exec(q.printed||"");
+    if(!m||!q.slug||!IMAGES[q.slug]||!q.lesson)return;
+    const key=m[2].toLowerCase();
+    if(!map[key])map[key]={word:m[2],printed:q.printed,slug:q.slug,lesson:q.lesson};
+  };
+  SETS.exams.forEach(s=>s.questions.forEach(add));
+  SETS.practices.forEach(s=>s.questions.forEach(add));
+  DATA.lessons.forEach(l=>l.questions.forEach(add));
+  _schoolBank=Object.values(map);
+  return _schoolBank;
+}
+function schoolWords(t){
+  const rand=schoolSeedRand(t.n*97+13);
+  let pool=schoolBank().filter(w=>t.lessons.includes(w.lesson));
+  if(pool.length<11)pool=schoolBank();
+  pool=schoolShuffle(pool,rand);
+  /* توزيع على الدروس: ناخد بالتناوب من كل درس */
+  const byLesson=t.lessons.map(l=>pool.filter(w=>w.lesson===l));
+  const picked=[];let i=0;
+  while(picked.length<11&&byLesson.some(a=>a.length)){
+    const a=byLesson[i%byLesson.length];i++;
+    if(a.length)picked.push(a.shift());
+  }
+  while(picked.length<11)picked.push(pool[picked.length%pool.length]);
+  return picked;
+}
+function schoolPattern(word){
+  const ch=word.split("");
+  if(ch.length<=3)return ch[0]+" "+"... ".repeat(ch.length-1).trim();
+  const keepFirst=1,keepLast=ch.length>=6?2:1;
+  const mid=ch.length-keepFirst-keepLast;
+  return ch.slice(0,keepFirst).join("")+" "+"... ".repeat(mid).trim()+" "+ch.slice(ch.length-keepLast).join("");
+}
+function schoolTest(n){
+  const t=SCHOOL_TESTS[n-1];const words=schoolWords(t);
+  const rand=schoolSeedRand(n*131+7);
+  const verbinde=words.slice(0,5);
+  const ergaenze=words.slice(5,8).filter(w=>w.word.length>=4);
+  while(ergaenze.length<3)ergaenze.push(words[ergaenze.length]);
+  const was=words.slice(8,11);
+  const dialog=SCHOOL_DIALOGS[(n-1)%SCHOOL_DIALOGS.length];
+  return {t,verbinde,ergaenze,was,dialog,
+    verbindeImgs:schoolShuffle(verbinde,rand),
+    title:"اختبار مدرسي "+n+" ("+t.ar+")"};
+}
+function schoolQuestions(n){
+  const st=schoolTest(n);const qs=[];
+  const ans={};st.verbinde.forEach(w=>ans[w.slug]=w.printed);
+  qs.push({id:"school-"+n+"-match",type:"match",v2:1,lesson:st.t.range,word:"",printed:"",slug:"",
+    promptAr:"وصّلي الكلمة بالصورة",promptDe:"Verbinde !",options:[],answer:ans,speak:""});
+  st.ergaenze.forEach((w,i)=>qs.push({id:"school-"+n+"-erg"+i,type:"free_write",v2:1,lesson:w.lesson,
+    word:w.word,printed:w.printed,slug:"",promptAr:"أكملي الحروف الناقصة واكتبي الكلمة",promptDe:"Ergänze !",
+    options:[],answer:w.word,accepted:[w.word.toLowerCase(),w.printed.toLowerCase()],
+    shown:schoolPattern(w.word),speak:w.printed,noAutoSpeak:true}));
+  st.was.forEach((w,i)=>qs.push({id:"school-"+n+"-was"+i,type:"free_write",v2:1,lesson:w.lesson,
+    word:w.word,printed:w.printed,slug:w.slug,promptAr:"ما هذا؟ اكتبي الكلمة",promptDe:"Was ist das ?",
+    options:[],answer:w.word,accepted:[w.word.toLowerCase(),w.printed.toLowerCase()],speak:w.printed,noAutoSpeak:true}));
+  let di=0;
+  st.dialog.lines.forEach((ln,i)=>{
+    if(ln[1]!==null)return;
+    const a=st.dialog.answers[di++];
+    const prev=st.dialog.lines.slice(0,i).filter(x=>x[1]).pop();
+    qs.push({id:"school-"+n+"-dlg"+i,type:"dialogue",v2:1,lesson:"Begrüßungen und Dialog",word:"",printed:"",slug:"",
+      promptAr:"أكملي الحوار",promptDe:"Ergänze den Dialog !",
+      options:schoolShuffle(st.dialog.bank,schoolSeedRand(n*17+i)),answer:a,
+      shown:(prev?prev[0]+": "+prev[1]:"")+"  →  "+ln[0]+": ........"+(ln[2]||""),
+      speak:a});
+  });
+  return qs;
+}
+function startSchool(n){
+  const st=schoolTest(n);
+  S={mode:"exam",lessonIdx:-1,title:st.title,qs:schoolQuestions(n),idx:0,score:0,stars:0,mistakes:[],wrong:0,retry:false,answered:false};
+  render();
+}
+function schoolSheetHTML(n,child,key){
+  const st=schoolTest(n);
+  const img=w=>IMAGES[w.slug]?`<img src="${IMAGES[w.slug]}" alt="">`:"";
+  let h=`<div class="school-sheet" dir="ltr">
+  <div class="school-head">Deutsch- Wiederholung<br>Test ${n} ( ${esc(st.t.range)} )</div>
+  <div class="school-meta"><span class="nm">Name: ${esc(child||"")}</span><span class="kl">Klasse :</span><span class="jr">Jr1</span></div>
+  <div class="school-sec">Verbinde !</div>
+  <div class="school-verbinde">
+    <div>${st.verbinde.map((w,i)=>`<div class="sv-row"><span>${i+1}. <b>${esc(w.word)}</b></span></div>`).join("")}</div>
+    <div>${st.verbindeImgs.map(w=>`<div class="sv-row sv-img">${img(w)}<span class="sv-box"></span></div>`).join("")}</div>
+  </div>
+  <div class="school-sec">Ergänze !</div>
+  <div class="school-erg">${st.ergaenze.map((w,i)=>`<span>${i+1}. <b>${esc(schoolPattern(w.word))}</b></span>`).join("")}</div>
+  <div class="school-sec">Was ist das ?</div>
+  ${st.was.map((w,i)=>`<div class="school-was"><span>${i+1}. ${".".repeat(38)}</span>${img(w)}</div>`).join("")}
+  <div class="school-sec">Ergänze den Dialog ! <small>( ${st.dialog.bank.map(esc).join(" - ")} )</small></div>
+  ${st.dialog.lines.map(ln=>`<div class="school-dlg">${ln[0]} : ${ln[1]?esc(ln[1]):".".repeat(34)+esc(ln[2]||"")}</div>`).join("")}
+  </div>`;
+  if(key){
+    h+=`<div class="ux-answer-key"><h1>مفتاح الإجابات 🔑 (للمعلم) — ${esc(st.title)}</h1><ol>`+
+      st.verbinde.map(w=>`<li>Verbinde: ${esc(w.printed)}</li>`).join("")+
+      st.ergaenze.map(w=>`<li>Ergänze: ${esc(w.printed)}</li>`).join("")+
+      st.was.map(w=>`<li>Was ist das? ${esc(w.printed)}</li>`).join("")+
+      st.dialog.answers.map(a=>`<li>Dialog: ${esc(a)}</li>`).join("")+
+      `</ol></div>`;
+  }
+  return h;
+}
+
 /* الطباعة من قسم الطباعة بس: ضغط الرقم يفتح معاينة اللي هيتطبع، وطباعة الكل مرة واحدة */
 let PK={kind:"practice",n:1,key:false,type:"match"};
 let PV=null; /* المعاينة الحالية {title,units:[{title,questions}],key} */
 function printUnit(kind,n){
+  if(kind==="school"){const st=schoolTest(n);return{title:st.title,questions:schoolQuestions(n),school:n}}
   if(kind==="lesson"){const l=DATA.lessons[n-1];return{title:l.name,questions:l.questions}}
   if(kind==="type"){const qs=(typeBank()[n]||[]).slice();return{title:"نوع: "+typeName(n),questions:qs}}
   const set=(kind==="exam"?SETS.exams:SETS.practices).find(x=>x.number===n);
@@ -945,8 +1150,8 @@ function printUnit(kind,n){
 }
 function estPages(units,withKey){
   let pages=0;
-  for(const u of units)pages+=Math.max(1,Math.ceil(u.questions.length/5));
-  if(withKey){const total=units.reduce((a,u)=>a+u.questions.length,0);pages+=Math.max(1,Math.ceil(total/30))}
+  for(const u of units)pages+=u.school?1:Math.max(1,Math.ceil(u.questions.length/7));
+  if(withKey){const total=units.reduce((a,u)=>a+u.questions.length,0);pages+=Math.max(1,Math.ceil(total/45))}
   return pages;
 }
 function printPicker(kind,n,key){
@@ -955,18 +1160,19 @@ function printPicker(kind,n,key){
   if(n!==null&&n!==undefined)PK.n=n;
   PK.n=(PK.kind==="lesson")?Math.min(PK.n,DATA.lessons.length):Math.min(PK.n,30);
   if(key!==undefined)PK.key=key;
-  const nums=PK.kind==="lesson"?DATA.lessons.map((l,i)=>i+1):Array.from({length:30},(_,i)=>i+1);
+  const nums=PK.kind==="lesson"?DATA.lessons.map((l,i)=>i+1):PK.kind==="school"?SCHOOL_TESTS.map(t=>t.n):Array.from({length:30},(_,i)=>i+1);
   const label=PK.kind==="exam"?"اختبار":PK.kind==="practice"?"تدريب":"درس";
   const numBtns=PK.kind==="type"
     ?`<div class="allgrid">${TYPE_META.map(m=>`<button class="pickbtn" onclick="openPrintPreview('type','${m[0]}')">${m[2]} ${m[1]}<br><small>${(typeBank()[m[0]]||[]).length} سؤالًا</small></button>`).join("")}</div>`
     :`<div class="setgrid">${nums.map(m=>`<button class="setbtn" onclick="openPrintPreview('${PK.kind}',${m})"><span>${m}</span></button>`).join("")}</div>`;
-  $("#app").innerHTML=`${topBar("🖨️ الطباعة","اضغط الرقم وشوف اللي هيتطبع قبل ما تطبع")}
+  $("#app").innerHTML=`${topBar("🖨️ الطباعة","اضغط الرقم وشوف اللي هيتطبع قبل ما تطبع · الطباعة أبيض وأسود")}
   <div class="sec">(1) اختر النوع</div>
   <div class="pickrow" style="grid-template-columns:1fr 1fr">
     <button class="pickbtn${PK.kind==="exam"?" sel":""}" onclick="printPicker('exam')">📝 اختبار</button>
     <button class="pickbtn${PK.kind==="practice"?" sel":""}" onclick="printPicker('practice')">🎯 تدريب</button>
     <button class="pickbtn${PK.kind==="lesson"?" sel":""}" onclick="printPicker('lesson')">📚 درس</button>
     <button class="pickbtn${PK.kind==="type"?" sel":""}" onclick="printPicker('type')">🧩 نوع سؤال</button>
+    <button class="pickbtn${PK.kind==="school"?" sel":""}" onclick="printPicker('school')">🏫 اختبار مدرسي</button>
   </div>
   <div class="sec">(2) اضغط ${PK.kind==="type"?"النوع":"الرقم"} عشان تشوف اللي هيتطبع</div>
   ${numBtns}
@@ -976,6 +1182,7 @@ function printPicker(kind,n,key){
     <button class="pickbtn" onclick="openPrintAll('exam')">📝 كل الاختبارات 1–30</button>
     <button class="pickbtn" onclick="openPrintAll('lesson')">📚 كل الدروس (${DATA.lessons.length})</button>
     <button class="pickbtn" onclick="openPrintAll('type')">🧩 كل الأنواع (${TYPE_META.length})</button>
+    <button class="pickbtn" onclick="openPrintAll('school')">🏫 كل الاختبارات المدرسية (${SCHOOL_TESTS.length})</button>
   </div>`;
 }
 function openPrintPreview(kind,n){
@@ -988,6 +1195,7 @@ function openPrintAll(kind){
   if(kind==="practice"){units=SETS.practices.map(s2=>({title:s2.title,questions:s2.questions}));title="كل التدريبات 1–30"}
   else if(kind==="exam"){units=SETS.exams.map(s2=>({title:s2.title,questions:s2.questions}));title="كل الاختبارات 1–30"}
   else if(kind==="lesson"){units=DATA.lessons.map(l=>({title:l.name,questions:l.questions}));title="كل الدروس"}
+  else if(kind==="school"){units=SCHOOL_TESTS.map(t=>({title:"اختبار مدرسي "+t.n+" ("+t.ar+")",questions:schoolQuestions(t.n),school:t.n}));title="كل الاختبارات المدرسية"}
   else{const bank=typeBank();units=TYPE_META.map(m=>({title:"نوع: "+m[1],questions:(bank[m[0]]||[]).slice()}));title="كل الأنواع"}
   PV={title:title,units:units,key:PK.key,all:true};
   renderPrintPreview();
@@ -1001,7 +1209,8 @@ function renderPrintPreview(){
   const sheets=PV.all
     ?`<div class="unitlist">${PV.units.map((u,i)=>`<div class="unitrow"><span>${i+1}. ${esc(u.title)}</span><small>${u.questions.length} سؤالًا</small></div>`).join("")}</div>
       <div class="sec">معاينة أول وحدة: ${esc(PV.units[0].title)}</div>
-      <div class="printpreview">${UX.buildPrintHTML({title:PV.units[0].title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(PV.units[0].questions)})}</div>`
+      <div class="printpreview">${PV.units[0].school?schoolSheetHTML(PV.units[0].school,child,false):UX.buildPrintHTML({title:PV.units[0].title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(PV.units[0].questions)})}</div>`
+    :PV.units[0].school?`<div class="printpreview">${schoolSheetHTML(PV.units[0].school,child,PV.key)}</div>`
     :`<div class="printpreview">${UX.buildPrintHTML({title:PV.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:PV.key,questions:printQuestions(PV.units[0].questions)})}</div>`;
   $("#app").innerHTML=`${topBar("👀 معاينة الطباعة","ده اللي هيتطبع بالضبط")}
   <div class="printsummary">هيتطبع: ${esc(PV.title)} · الطفلة: ${esc(child)}<br>${PV.units.length} وحدة · ${total} سؤالًا · حوالي ${pages} صفحة A4${PV.key?" + مفتاح إجابات المعلم في الآخر":""}</div>
@@ -1019,10 +1228,10 @@ function renderPrintPreview(){
 function doPrintPreview(){
   if(!PV)return;
   const child=currentChild().name;
-  let html=PV.units.map(u=>`<div class="ux-unit">${UX.buildPrintHTML({title:u.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(u.questions)})}</div>`).join("");
+  let html=PV.units.map(u=>`<div class="ux-unit">${u.school?schoolSheetHTML(u.school,child,false):UX.buildPrintHTML({title:u.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(u.questions)})}</div>`).join("");
   if(PV.key){
     html+=`<div class="ux-unit"><div class="ux-sheet"><div class="ux-answer-key" style="break-before:auto"><h1>مفتاح الإجابات 🔑 (للمعلم) — ${esc(PV.title)}</h1>`+
-      PV.units.map(u=>`<h2 style="text-align:center;font-size:15pt;margin:8mm 0 3mm">${esc(u.title)}</h2><ol>${printQuestions(u.questions).map(q=>`<li>${esc(Array.isArray(q.answer)?q.answer.join(" · "):q.answer)}</li>`).join("")}</ol>`).join("")+
+      PV.units.map(u=>u.school?schoolSheetHTML(u.school,child,true).split('<div class="ux-answer-key">')[1].replace(/<\/div>$/,""):`<h2 style="text-align:center;font-size:15pt;margin:8mm 0 3mm">${esc(u.title)}</h2><ol>${printQuestions(u.questions).map(q=>`<li>${esc(Array.isArray(q.answer)?q.answer.join(" · "):q.answer)}</li>`).join("")}</ol>`).join("")+
       `</div></div></div>`;
   }
   UX.printHTML(html);
@@ -1568,11 +1777,11 @@ function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.4</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
+  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.5</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function copyGermanLink(btn){
-  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.4";
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.5";
   let ok=false;
   try{await navigator.clipboard.writeText(link);ok=true;}catch(e){}
   if(!ok){
