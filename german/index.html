@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.3</title>
-<meta name="german-version" content="3.3">
+<title>كتاب تدريبات ألماني الاحترافي v3.4</title>
+<meta name="german-version" content="3.4">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -268,6 +268,29 @@ body[data-theme="dark"] .childcard.karma{background:#2e2413}
 .typecard .ic{font-size:32px;line-height:1;background:#fdf6e3;border:2px solid #f0dfc0;border-radius:14px;width:54px;height:54px;display:flex;align-items:center;justify-content:center}
 .typecard b{font-size:19px;line-height:1.3}
 .typecard small{font-size:14px;color:#5b6b6b;line-height:1.5}
+
+/* ===== v3.4 معاينة الطباعة وطباعة الكل ===== */
+.printpreview{background:#fff;color:#000;border:3px solid #e7ddc4;border-radius:18px;padding:18px 14px;margin:12px 0;box-shadow:0 6px 18px rgba(90,60,10,.10);text-align:right}
+.printpreview .ux-sheet h1{font-size:21px;text-align:center;margin:0 0 8px;color:#173a3a}
+.printpreview .sheetlogo{text-align:center}
+.printpreview .ux-sub{text-align:center;font-size:15px;color:#555;margin-bottom:10px}
+.printpreview .ux-meta{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:14px;flex-wrap:wrap}
+.printpreview .ux-meta span{border-bottom:1.5px dotted #555;flex:1;min-width:90px;padding-bottom:4px}
+.printpreview .ux-q{margin:0 0 18px;font-size:16px;border-bottom:1px dashed #e7ddc4;padding-bottom:12px}
+.printpreview .ux-qhead{font-weight:800;margin-bottom:6px;direction:ltr;text-align:left}
+.printpreview .ux-q img{max-height:90px;max-width:200px;object-fit:contain;display:block;margin:6px 0}
+.printpreview .ux-opts{display:flex;flex-wrap:wrap;gap:8px 22px;direction:ltr}
+.printpreview .ux-opts .box{display:inline-block;width:16px;height:16px;border:1.5px solid #000;border-radius:3px;margin-inline-end:6px;vertical-align:-2px}
+.printpreview .ux-answerline{border-bottom:1.5px dotted #555;height:34px}
+.printpreview .ux-answer-key{border-top:3px solid #0f766e;margin-top:18px;padding-top:12px}
+.printpreview .ux-answer-key h1{font-size:19px}
+.printpreview .ux-answer-key ol{font-size:15px;line-height:1.9;direction:ltr;text-align:left}
+.unitlist{display:grid;gap:8px;margin:12px 0}
+.unitrow{display:flex;justify-content:space-between;gap:10px;background:#fff;border:2px solid #f0dfc0;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:800;color:#173a3a}
+.unitrow small{color:#5b6b6b;font-weight:700}
+body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#e8f2ef}
+.allgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 20px}
+@media print{.ux-unit{break-before:page}.ux-unit:first-child{break-before:auto}}
 .typecard .best{font-size:13px;font-weight:900;color:#b45309}
 .typecard .row{display:flex;gap:8px;margin-top:auto}
 .typecard .row button{flex:1;min-height:52px;border-radius:14px;border:0;font:inherit;font-weight:900;font-size:16px;cursor:pointer;background:#0f766e;color:#fff}
@@ -552,6 +575,7 @@ const UX=(()=>{
       ${qHTML}${key}</div>`;
   }
   function printSheet(o){printArea().innerHTML=buildPrintHTML(o);setTimeout(()=>window.print(),60)}
+  function printHTML(html){printArea().innerHTML=html;setTimeout(()=>window.print(),60)}
   function buildCertificateHTML(o){
     o=o||{};const stars=Math.max(0,Math.min(5,Math.round(5*(o.total?o.score/o.total:0))));
     return `<div class="ux-cert"><div class="certlogo">${typeof window!=="undefined"&&window.LOGO_SVG?window.LOGO_SVG.replace("<svg",'<svg width="110" height="110"'):""}</div><h1>🏆 شهادة تفوق 🏆</h1>
@@ -576,7 +600,7 @@ const UX=(()=>{
   const api={celebrate,sad,confetti,successSound,sadSound,fanfareSound,progress,
     getResults,nextNumber,saveResult,childName,setChildName,askChildName,
     toggleTheme,setFontScale,toggleSound,toolbarHTML,reloadChild,settings:()=>Object.assign({},settings),
-    buildPrintHTML,printSheet,buildCertificateHTML,printCertificate,init};
+    buildPrintHTML,printSheet,printHTML,buildCertificateHTML,printCertificate,init};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   return api;
 })();
@@ -605,7 +629,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.3</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.4</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -910,38 +934,100 @@ function printLesson(i,withAnswers){
   const l=DATA.lessons[i];
   UX.printSheet({title:l.name+" — كتاب تدريبات ألماني 🇩🇪",name:UX.askChildName(),withAnswers:withAnswers!==false,questions:printQuestions(l.questions)});
 }
-/* الطباعة للوحدة كاملة بس من قسم الطباعة: اختبار/تدريب/درس برقمه */
-let PK={kind:"practice",n:1,key:false};
+/* الطباعة من قسم الطباعة بس: ضغط الرقم يفتح معاينة اللي هيتطبع، وطباعة الكل مرة واحدة */
+let PK={kind:"practice",n:1,key:false,type:"match"};
+let PV=null; /* المعاينة الحالية {title,units:[{title,questions}],key} */
+function printUnit(kind,n){
+  if(kind==="lesson"){const l=DATA.lessons[n-1];return{title:l.name,questions:l.questions}}
+  if(kind==="type"){const qs=(typeBank()[n]||[]).slice();return{title:"نوع: "+typeName(n),questions:qs}}
+  const set=(kind==="exam"?SETS.exams:SETS.practices).find(x=>x.number===n);
+  return{title:set.title,questions:set.questions};
+}
+function estPages(units,withKey){
+  let pages=0;
+  for(const u of units)pages+=Math.max(1,Math.ceil(u.questions.length/5));
+  if(withKey){const total=units.reduce((a,u)=>a+u.questions.length,0);pages+=Math.max(1,Math.ceil(total/30))}
+  return pages;
+}
 function printPicker(kind,n,key){
   enterScreen("print",()=>printPicker());
   if(kind)PK.kind=kind;
-  PK.n=n||(PK.kind==="lesson"?Math.min(PK.n,DATA.lessons.length):Math.min(PK.n,30));
+  if(n!==null&&n!==undefined)PK.n=n;
+  PK.n=(PK.kind==="lesson")?Math.min(PK.n,DATA.lessons.length):Math.min(PK.n,30);
   if(key!==undefined)PK.key=key;
   const nums=PK.kind==="lesson"?DATA.lessons.map((l,i)=>i+1):Array.from({length:30},(_,i)=>i+1);
   const label=PK.kind==="exam"?"اختبار":PK.kind==="practice"?"تدريب":"درس";
-  const chosen=PK.kind==="lesson"?DATA.lessons[PK.n-1].name:label+" "+PK.n;
-  const qcount=PK.kind==="lesson"?DATA.lessons[PK.n-1].questions.length:20;
-  $("#app").innerHTML=`${topBar("🖨️ الطباعة","اطبع وحدة كاملة ورقة أسئلة A4")}
+  const numBtns=PK.kind==="type"
+    ?`<div class="allgrid">${TYPE_META.map(m=>`<button class="pickbtn" onclick="openPrintPreview('type','${m[0]}')">${m[2]} ${m[1]}<br><small>${(typeBank()[m[0]]||[]).length} سؤالًا</small></button>`).join("")}</div>`
+    :`<div class="setgrid">${nums.map(m=>`<button class="setbtn" onclick="openPrintPreview('${PK.kind}',${m})"><span>${m}</span></button>`).join("")}</div>`;
+  $("#app").innerHTML=`${topBar("🖨️ الطباعة","اضغط الرقم وشوف اللي هيتطبع قبل ما تطبع")}
   <div class="sec">(1) اختر النوع</div>
-  <div class="pickrow">
+  <div class="pickrow" style="grid-template-columns:1fr 1fr">
     <button class="pickbtn${PK.kind==="exam"?" sel":""}" onclick="printPicker('exam')">📝 اختبار</button>
     <button class="pickbtn${PK.kind==="practice"?" sel":""}" onclick="printPicker('practice')">🎯 تدريب</button>
     <button class="pickbtn${PK.kind==="lesson"?" sel":""}" onclick="printPicker('lesson')">📚 درس</button>
+    <button class="pickbtn${PK.kind==="type"?" sel":""}" onclick="printPicker('type')">🧩 نوع سؤال</button>
   </div>
-  <div class="sec">(2) اختر الرقم</div>
-  <div class="setgrid">${nums.map(m=>`<button class="setbtn${m===PK.n?" sel":""}" onclick="printPicker(null,${m})"><span>${m}</span></button>`).join("")}</div>
-  <div class="sec">(3) مفتاح الإجابات للمعلم</div>
+  <div class="sec">(2) اضغط ${PK.kind==="type"?"النوع":"الرقم"} عشان تشوف اللي هيتطبع</div>
+  ${numBtns}
+  <div class="sec">(3) أو اطبع الكل مرة واحدة</div>
+  <div class="allgrid">
+    <button class="pickbtn" onclick="openPrintAll('practice')">🎯 كل التدريبات 1–30</button>
+    <button class="pickbtn" onclick="openPrintAll('exam')">📝 كل الاختبارات 1–30</button>
+    <button class="pickbtn" onclick="openPrintAll('lesson')">📚 كل الدروس (${DATA.lessons.length})</button>
+    <button class="pickbtn" onclick="openPrintAll('type')">🧩 كل الأنواع (${TYPE_META.length})</button>
+  </div>`;
+}
+function openPrintPreview(kind,n){
+  const u=printUnit(kind,n);
+  PV={title:u.title,units:[u],key:PK.key,all:false};
+  renderPrintPreview();
+}
+function openPrintAll(kind){
+  let units=[],title="";
+  if(kind==="practice"){units=SETS.practices.map(s2=>({title:s2.title,questions:s2.questions}));title="كل التدريبات 1–30"}
+  else if(kind==="exam"){units=SETS.exams.map(s2=>({title:s2.title,questions:s2.questions}));title="كل الاختبارات 1–30"}
+  else if(kind==="lesson"){units=DATA.lessons.map(l=>({title:l.name,questions:l.questions}));title="كل الدروس"}
+  else{const bank=typeBank();units=TYPE_META.map(m=>({title:"نوع: "+m[1],questions:(bank[m[0]]||[]).slice()}));title="كل الأنواع"}
+  PV={title:title,units:units,key:PK.key,all:true};
+  renderPrintPreview();
+}
+function togglePreviewKey(v){if(PV){PV.key=v;PK.key=v;renderPrintPreview()}}
+function renderPrintPreview(){
+  enterScreen("print-preview",()=>renderPrintPreview());
+  const total=PV.units.reduce((a,u)=>a+u.questions.length,0);
+  const pages=estPages(PV.units,PV.key);
+  const child=currentChild().name;
+  const sheets=PV.all
+    ?`<div class="unitlist">${PV.units.map((u,i)=>`<div class="unitrow"><span>${i+1}. ${esc(u.title)}</span><small>${u.questions.length} سؤالًا</small></div>`).join("")}</div>
+      <div class="sec">معاينة أول وحدة: ${esc(PV.units[0].title)}</div>
+      <div class="printpreview">${UX.buildPrintHTML({title:PV.units[0].title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(PV.units[0].questions)})}</div>`
+    :`<div class="printpreview">${UX.buildPrintHTML({title:PV.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:PV.key,questions:printQuestions(PV.units[0].questions)})}</div>`;
+  $("#app").innerHTML=`${topBar("👀 معاينة الطباعة","ده اللي هيتطبع بالضبط")}
+  <div class="printsummary">هيتطبع: ${esc(PV.title)} · الطفلة: ${esc(child)}<br>${PV.units.length} وحدة · ${total} سؤالًا · حوالي ${pages} صفحة A4${PV.key?" + مفتاح إجابات المعلم في الآخر":""}</div>
+  <div class="sec">مفتاح الإجابات للمعلم</div>
   <div class="keyrow">
-    <button class="pickbtn${!PK.key?" sel":""}" onclick="printPicker(null,null,false)">ورقة أسئلة بس</button>
-    <button class="pickbtn${PK.key?" sel":""}" onclick="printPicker(null,null,true)">🔑 ورقة + مفتاح إجابات</button>
+    <button class="pickbtn${!PV.key?" sel":""}" onclick="togglePreviewKey(false)">ورقة أسئلة بس</button>
+    <button class="pickbtn${PV.key?" sel":""}" onclick="togglePreviewKey(true)">🔑 ورقة + مفتاح إجابات</button>
   </div>
-  <div class="printsummary">هيتطبع: ${esc(chosen)} كاملًا (${qcount} سؤالًا)${PK.key?" + مفتاح إجابات المعلم":""}</div>
-  <button class="bigbtn train" onclick="doPrintPicker()">🖨️ اطبع ${esc(chosen)} كاملًا</button>`;
+  ${sheets}
+  <button class="bigbtn train" onclick="doPrintPreview()">🖨️ اطبع دلوقتي (${total} سؤالًا)</button>
+  <div style="height:12px"></div>
+  <button class="bigbtn ghost" onclick="printPicker()">→ رجوع لاختيار الطباعة</button>`;
+  window.scrollTo(0,0);
 }
-function doPrintPicker(){
-  if(PK.kind==="lesson")printLesson(PK.n-1,PK.key);
-  else printSet(PK.kind,PK.n,PK.key);
+function doPrintPreview(){
+  if(!PV)return;
+  const child=currentChild().name;
+  let html=PV.units.map(u=>`<div class="ux-unit">${UX.buildPrintHTML({title:u.title+" — كتاب تدريبات ألماني 🇩🇪",name:child,withAnswers:false,questions:printQuestions(u.questions)})}</div>`).join("");
+  if(PV.key){
+    html+=`<div class="ux-unit"><div class="ux-sheet"><div class="ux-answer-key" style="break-before:auto"><h1>مفتاح الإجابات 🔑 (للمعلم) — ${esc(PV.title)}</h1>`+
+      PV.units.map(u=>`<h2 style="text-align:center;font-size:15pt;margin:8mm 0 3mm">${esc(u.title)}</h2><ol>${printQuestions(u.questions).map(q=>`<li>${esc(Array.isArray(q.answer)?q.answer.join(" · "):q.answer)}</li>`).join("")}</ol>`).join("")+
+      `</div></div></div>`;
+  }
+  UX.printHTML(html);
 }
+function doPrintPicker(){openPrintPreview(PK.kind,PK.n)}
 
 
 /* ===== v3.0: لوجو + رجوع + أنواع + ملفات جودي/كارما + عيلة ومزامنة وولي أمر ===== */
@@ -1442,7 +1528,7 @@ function setTypeCount(n){
   const p=parentSettings();p.typeCount=n;saveParentSettings(p);syncPush();parentScreen();
 }
 
-window.__engine={DATA,SETS,allQuestions,findQ,start,startMixed,startSet,home,lesson,lessonsSection,setsSection,bestResult,renderV2,printSet,printLesson,printPicker,doPrintPicker,
+window.__engine={DATA,SETS,allQuestions,findQ,start,startMixed,startSet,home,lesson,lessonsSection,setsSection,bestResult,renderV2,printSet,printLesson,printPicker,doPrintPicker,openPrintPreview,openPrintAll,renderPrintPreview,doPrintPreview,togglePreviewKey,estPages,printUnit,
   chooseChild,setChild,currentChild,childStars,goBack,askExit,typesSection,startType,startCustom,typeBank,TYPE_META,
   familyScreen,familyCode,syncPull,syncPush,parentGate,parentScreen,customQuestions,parentSettings,logoHTML,exitToBack,submitPin,saveCustom,editCustom,deleteCustom,setTypeCount,setParentSound,
   navStack:()=>NAV_STACK.map(x=>x.id),navCurrent:()=>NAV_CUR?NAV_CUR.id:null};
@@ -1482,11 +1568,11 @@ function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.3</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
+  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.4</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function copyGermanLink(btn){
-  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.3";
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.4";
   let ok=false;
   try{await navigator.clipboard.writeText(link);ok=true;}catch(e){}
   if(!ok){
