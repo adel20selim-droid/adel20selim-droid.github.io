@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.2</title>
-<meta name="german-version" content="3.2">
+<title>كتاب تدريبات ألماني الاحترافي v3.3</title>
+<meta name="german-version" content="3.3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -213,6 +213,8 @@ body[data-theme="dark"] .dashcard.amber{background:#2e2413}
 .installhelp b{color:#0f766e}
 body[data-theme="dark"] .installbtn{background:#33240f;color:#fcd34d;border-color:#b45309}
 body[data-theme="dark"] .installhelp{background:#1b2f2b;border-color:#2c4a44;color:#e6f4f1}
+.installhelp .copylink{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#0f766e;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+.installhelp .linktext{display:block;margin-top:8px;padding:8px;background:#fff8ec;border-radius:10px;font-size:14px;word-break:break-all;text-align:left;user-select:all}
 .backbtn{min-width:56px;min-height:56px;border-radius:16px;border:3px solid #e7ddc4;background:#fff;
   font-size:24px;font-weight:900;cursor:pointer;color:#0f766e;font-family:inherit}
 .topbar h1{margin:0;font-size:25px;color:#0f766e}
@@ -603,7 +605,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.2</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.3</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -1008,6 +1010,7 @@ function chooseChild(){
       ${cur===c.id?'<span class="now">بتلعب دلوقتي ✓</span>':""}
       <span class="enter">ادخلي ←</span>
     </button>`).join("")}</div>
+  ${installButtonHTML()}
   <p style="text-align:center;color:#5b6b6b;font-size:15px;line-height:1.7">كل واحدة لها نجومها ونتائجها وتقدمها لوحدها،<br>والاتنين ظاهرين جنب بعض في الداش بورد للتبديل</p>
   `;
 }
@@ -1473,14 +1476,26 @@ function isGermanAppInstalled(){
 }
 function installButtonHTML(){
   if(isGermanAppInstalled())return "";
-  return `<button class="installbtn" id="installGermanBtn" onclick="installGermanApp()">📲 ثبّت تطبيق الألماني<small>شورت كت بأيقونة الدب على الشاشة الرئيسية</small></button><div class="installhelp" id="installGermanHelp" hidden></div>`;
+  return `<button class="installbtn" id="installGermanBtn" onclick="installGermanApp()">📲 ثبّت تطبيق الألماني — شورت كت بأيقونة الدب<small>على الشاشة الرئيسية</small></button><div class="installhelp" id="installGermanHelp" hidden></div>`;
 }
 function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  box.innerHTML=`<b>لتثبيت التطبيق من المتصفح:</b><br>١. اضغط قائمة المتصفح ⋮ فوق.<br>٢. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٣. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.`;
+  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.3</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+async function copyGermanLink(btn){
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.3";
+  let ok=false;
+  try{await navigator.clipboard.writeText(link);ok=true;}catch(e){}
+  if(!ok){
+    try{
+      const ta=document.createElement("textarea");ta.value=link;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();
+    }catch(e){}
+  }
+  if(btn)btn.textContent=ok?"✅ اتنسخ الرابط، الصقه في Chrome":"انسخ الرابط اللي فوق بإيدك والصقه في Chrome";
 }
 async function installGermanApp(){
   if(isGermanAppInstalled()){const b=document.getElementById("installGermanBtn");if(b)b.remove();return;}
