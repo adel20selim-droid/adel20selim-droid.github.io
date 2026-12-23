@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.0</title>
+<title>كتاب تدريبات ألماني الاحترافي v3.1</title>
+<meta name="german-version" content="3.1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -321,6 +322,49 @@ body[data-theme="dark"] .segbtn.sel{background:#14332e;color:#5eead4}
 .ux-cert .certlogo{text-align:center}
 </style>
 
+<script>
+/* تحديث ذاتي: فحص نسخة أحدث عند الفتح وإعادة تحميل واحدة بس */
+(function(){
+  var APP_VERSION="3.1";
+  window.GERMAN_APP_VERSION=APP_VERSION;
+  function newer(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
+  async function clearGermanCache(){
+    if(!("caches" in window))return;
+    try{
+      var names=await caches.keys();
+      for(var n of names){
+        var cache=await caches.open(n);
+        var reqs=await cache.keys();
+        for(var r of reqs){
+          var u=new URL(r.url);
+          if(u.pathname.indexOf("/german-workbook")===0||u.pathname.indexOf("/german/")===0||u.pathname==="/german"){
+            await cache.delete(r);
+          }
+        }
+      }
+    }catch(e){}
+  }
+  async function check(){
+    try{
+      var url=new URL(location.href);
+      url.searchParams.set("fresh",Date.now().toString());
+      var res=await fetch(url.toString(),{cache:"no-store",credentials:"same-origin"});
+      if(!res.ok)return;
+      var text=await res.text();
+      var m=text.match(/name="german-version" content="([0-9.]+)"/);
+      if(!m||!newer(m[1],APP_VERSION))return;
+      var guard="germanUpdatedTo";
+      if(sessionStorage.getItem(guard)===m[1])return;
+      sessionStorage.setItem(guard,m[1]);
+      await clearGermanCache();
+      var target=new URL(location.pathname,location.origin);
+      target.searchParams.set("v",m[1]);
+      location.replace(target.toString());
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",check);else check();
+})();
+</script>
 </head>
 <body>
 <div id="rotate">لفّ الموبايل بالطول عشان تلعب 📱</div>
@@ -559,7 +603,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.1</div></div>${UX.toolbarHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   ${installButtonHTML()}
   ${saved?`<button class="bigbtn train" onclick="resume()">▶ كمّلي من حيث وقفتي</button>`:""}
