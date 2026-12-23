@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 140 140" role="img" aria-label="دب الألماني"><rect width="140" height="140" rx="28" fill="#fdf6e3"/>
+<circle cx="36" cy="46" r="17" fill="#a9743f"/><circle cx="104" cy="46" r="17" fill="#a9743f"/>
+<circle cx="36" cy="46" r="8.5" fill="#eecfa5"/><circle cx="104" cy="46" r="8.5" fill="#eecfa5"/>
+<circle cx="70" cy="78" r="45" fill="#c08a52"/>
+<ellipse cx="70" cy="95" rx="21" ry="16" fill="#f6e3c2"/>
+<ellipse cx="70" cy="89" rx="7.5" ry="5.5" fill="#3a2a1c"/>
+<path d="M70 95 q0 6 -7 7 M70 95 q0 6 7 7" fill="none" stroke="#3a2a1c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="53" cy="74" r="5.5" fill="#2b2118"/><circle cx="87" cy="74" r="5.5" fill="#2b2118"/>
+<circle cx="55" cy="72" r="1.8" fill="#fff"/><circle cx="89" cy="72" r="1.8" fill="#fff"/>
+<circle cx="40" cy="90" r="7" fill="#f2a49a" opacity=".75"/><circle cx="100" cy="90" r="7" fill="#f2a49a" opacity=".75"/>
+<path d="M30 52 Q70 14 110 52 L110 60 Q70 34 30 60 Z" fill="#22252a"/>
+<path d="M30 60 Q70 34 110 60 L110 68 Q70 44 30 68 Z" fill="#d92323"/>
+<path d="M29 68 Q70 44 111 68 Q112 78 102 77 Q70 58 38 77 Q28 78 29 68 Z" fill="#f2c230"/>
+<circle cx="70" cy="26" r="10" fill="#f2c230"/><circle cx="66" cy="22" r="3" fill="#ffe08a"/>
+<rect x="86" y="112" width="15" height="24" rx="6" fill="#22252a"/>
+<rect x="86" y="124" width="15" height="6" fill="#d92323"/>
+<rect x="36" y="108" width="68" height="15" rx="7.5" fill="#d92323"/>
+<rect x="36" y="116" width="68" height="4" fill="#f2c230"/>
+</svg>
