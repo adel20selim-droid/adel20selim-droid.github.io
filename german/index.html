@@ -206,6 +206,12 @@ body[data-theme="dark"] .dashcard .ic{background:#14332e;border-color:#2c4a44}
 body[data-theme="dark"] .dashcard.accent{background:#14332e}
 body[data-theme="dark"] .dashcard.amber{background:#2e2413}
 .topbar{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.installbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:10px 0;padding:14px 18px;border:3px solid #b45309;border-radius:18px;background:#fff7e6;color:#92400e;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.installbtn:active{transform:scale(.99)}
+.installhelp{background:#fff;border:3px solid #f0dfc0;border-radius:18px;padding:14px 16px;margin:0 0 10px;font-size:16px;line-height:1.9;color:#173a3a}
+.installhelp b{color:#0f766e}
+body[data-theme="dark"] .installbtn{background:#33240f;color:#fcd34d;border-color:#b45309}
+body[data-theme="dark"] .installhelp{background:#1b2f2b;border-color:#2c4a44;color:#e6f4f1}
 .backbtn{min-width:56px;min-height:56px;border-radius:16px;border:3px solid #e7ddc4;background:#fff;
   font-size:24px;font-weight:900;cursor:pointer;color:#0f766e;font-family:inherit}
 .topbar h1{margin:0;font-size:25px;color:#0f766e}
@@ -556,6 +562,7 @@ function home(){
   $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p></div>${UX.toolbarHTML()}
   <div class="childbar">${logoHTML(44)}<div><div class="who">${child.face} ${child.name}</div><div class="starsum">⭐ ${childStars(child.id)} نجمة</div></div>
   <button onclick="chooseChild()">بدّلي الطفلة</button></div>
+  ${installButtonHTML()}
   ${saved?`<button class="bigbtn train" onclick="resume()">▶ كمّلي من حيث وقفتي</button>`:""}
   <div class="dash">
     <button class="dashcard accent" onclick="lessonsSection()"><span class="ic">📚</span><b>الدروس</b><small>${DATA.lessons.length} درسًا · ${DATA.counts.shown} سؤالًا<br>كلمات ونطق وتدريب وامتحان لكل درس</small><span class="go">افتح الدروس ←</span></button>
@@ -1410,6 +1417,58 @@ try{const h=(location.hash||"").replace("#","");
   }
 }catch(e){}
 syncPull(false);
+
+/* ===== تثبيت تطبيق الألماني لوحده ===== */
+let deferredInstallPrompt=null;
+function isGermanAppInstalled(){
+  try{
+    if(localStorage.getItem("germanAppInstalled")==="1")return true;
+  }catch(e){}
+  return window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: minimal-ui)").matches||window.navigator.standalone===true;
+}
+function installButtonHTML(){
+  if(isGermanAppInstalled())return "";
+  return `<button class="installbtn" id="installGermanBtn" onclick="installGermanApp()">📲 ثبّت تطبيق الألماني</button><div class="installhelp" id="installGermanHelp" hidden></div>`;
+}
+function showInstallHelp(){
+  const box=document.getElementById("installGermanHelp");
+  if(!box)return;
+  box.hidden=false;
+  box.innerHTML=`<b>لتثبيت التطبيق من المتصفح:</b><br>١. اضغط قائمة المتصفح ⋮ فوق.<br>٢. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٣. اضغط «تثبيت»، وهيظهر بأيقونة الدب.`;
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+async function installGermanApp(){
+  if(isGermanAppInstalled()){const b=document.getElementById("installGermanBtn");if(b)b.remove();return;}
+  if(!deferredInstallPrompt){showInstallHelp();return;}
+  deferredInstallPrompt.prompt();
+  try{
+    const choice=await deferredInstallPrompt.userChoice;
+    if(choice&&choice.outcome==="accepted"){
+      try{localStorage.setItem("germanAppInstalled","1")}catch(e){}
+      const b=document.getElementById("installGermanBtn");if(b)b.remove();
+      const h=document.getElementById("installGermanHelp");if(h)h.remove();
+    }else{showInstallHelp();}
+  }catch(e){showInstallHelp();}
+  deferredInstallPrompt=null;
+}
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+});
+window.addEventListener("appinstalled",()=>{
+  deferredInstallPrompt=null;
+  try{localStorage.setItem("germanAppInstalled","1")}catch(e){}
+  const b=document.getElementById("installGermanBtn");if(b)b.remove();
+  const h=document.getElementById("installGermanHelp");if(h)h.remove();
+});
+if(navigator.getInstalledRelatedApps){
+  navigator.getInstalledRelatedApps().then(apps=>{
+    if(apps&&apps.length){
+      try{localStorage.setItem("germanAppInstalled","1")}catch(e){}
+      const b=document.getElementById("installGermanBtn");if(b)b.remove();
+    }
+  }).catch(()=>{});
+}
 </script>
 </body>
 </html>
