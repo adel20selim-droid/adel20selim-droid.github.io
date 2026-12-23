@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>كتاب تدريبات ألماني — أحدث نسخة</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff8ec;color:#173f3a;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  .bear{font-size:72px;line-height:1}
+  h1{font-size:26px;margin:0}
+  p{font-size:18px;margin:0;opacity:.8}
+  .spin{width:44px;height:44px;border:6px solid #eadfc8;border-top-color:#0f766e;border-radius:50%;animation:r 0.9s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bear">🐻</div>
+<h1>كتاب تدريبات ألماني</h1>
+<div class="spin"></div>
+<p>بنمسح الكاش القديم ونفتح أحدث نسخة…</p>
+<script>
+(async function(){
+  var path = location.pathname;
+  var base = path.indexOf("/german-workbook/") !== -1 ? "/german-workbook/" : "/german/";
+  function isGerman(p){ return p.indexOf("/german-workbook/") === 0 || p.indexOf("/german/") === 0; }
+  try{
+    if ("caches" in window){
+      var names = await caches.keys();
+      for (var i = 0; i < names.length; i++){
+        var name = names[i];
+        if (name.indexOf("german-workbook-") === 0){ await caches.delete(name); continue; }
+        var cache = await caches.open(name);
+        var reqs = await cache.keys();
+        for (var j = 0; j < reqs.length; j++){
+          var p = new URL(reqs[j].url).pathname;
+          if (isGerman(p)) await cache.delete(reqs[j], {ignoreSearch:true});
+        }
+      }
+    }
+  }catch(e){}
+  try{
+    if ("serviceWorker" in navigator){
+      var regs = await navigator.serviceWorker.getRegistrations();
+      for (var k = 0; k < regs.length; k++){
+        var scopePath = new URL(regs[k].scope).pathname;
+        if (scopePath.indexOf("/german-workbook/") === 0){
+          try{ await regs[k].update(); }catch(e){}
+        }
+      }
+    }
+  }catch(e){}
+  location.replace(base + "?fresh=" + Date.now());
+})();
+</script>
+</body>
+</html>
