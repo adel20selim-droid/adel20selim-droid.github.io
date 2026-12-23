@@ -450,7 +450,7 @@ const UX=(()=>{
     if(st){st.textContent="⭐ "+stars;st.classList.remove("pop");void st.offsetWidth;st.classList.add("pop")}
   }
 
-  /* ---------- نتائج الاختبارات المرقمة ---------- */
+  /* ---------- نتائج الاختبارات ---------- */
   function getResults(){return store.get(LS_RESULTS(),[])}
   function nextNumber(kind){return getResults().filter(r=>r.kind===kind).length+1}
   function saveResult(r){
@@ -565,8 +565,8 @@ function home(){
   ${saved?`<button class="bigbtn train" onclick="resume()">▶ كمّلي من حيث وقفتي</button>`:""}
   <div class="dash">
     <button class="dashcard accent" onclick="lessonsSection()"><span class="ic">📚</span><b>الدروس</b><small>${DATA.lessons.length} درسًا · ${DATA.counts.shown} سؤالًا<br>كلمات ونطق وتدريب وامتحان لكل درس</small><span class="go">افتح الدروس ←</span></button>
-    <button class="dashcard" onclick="setsSection('exam')"><span class="ic">📝</span><b>اختبارات مرقمة</b><small>اختبار 1 إلى 30<br>كل اختبار 20 سؤالًا${doneCount("exam")?`<br>خلصت ${doneCount("exam")} من 30 ⭐`:""}</small><span class="go">افتح الاختبارات ←</span></button>
-    <button class="dashcard" onclick="setsSection('practice')"><span class="ic">🎯</span><b>تدريبات مرقمة</b><small>تدريب 1 إلى 30<br>كل تدريب 20 سؤالًا${doneCount("practice")?`<br>خلصت ${doneCount("practice")} من 30 ⭐`:""}</small><span class="go">افتح التدريبات ←</span></button>
+    <button class="dashcard" onclick="setsSection('exam')"><span class="ic">📝</span><b>اختبارات</b><small>اختبار 1 إلى 30<br>كل اختبار 20 سؤالًا${doneCount("exam")?`<br>خلصت ${doneCount("exam")} من 30 ⭐`:""}</small><span class="go">افتح الاختبارات ←</span></button>
+    <button class="dashcard" onclick="setsSection('practice')"><span class="ic">🎯</span><b>تدريبات</b><small>تدريب 1 إلى 30<br>كل تدريب 20 سؤالًا${doneCount("practice")?`<br>خلصت ${doneCount("practice")} من 30 ⭐`:""}</small><span class="go">افتح التدريبات ←</span></button>
     <button class="dashcard" onclick="typesSection('practice')"><span class="ic">🧩</span><b>تدريبات حسب النوع</b><small>16 نوع سؤال<br>توصيل، حروف، صورة، حوار…</small><span class="go">اختار النوع ←</span></button>
     <button class="dashcard" onclick="typesSection('exam')"><span class="ic">🧪</span><b>اختبارات حسب النوع</b><small>16 نوع سؤال<br>اختبار 10 أو 20 من نوع واحد</small><span class="go">اختار النوع ←</span></button>
     <button class="dashcard amber" onclick="startMixed()"><span class="ic">🏆</span><b>امتحان مخلوط</b><small>20 سؤالًا من كل الدروس<br>تحدي سريع من الكل</small><span class="go">ابدأ الامتحان ←</span></button>
@@ -594,7 +594,7 @@ function setsSection(kind){
   S=null;
   const isExam=kind==="exam";
   const sets=isExam?SETS.exams:SETS.practices;
-  $("#app").innerHTML=`${topBar(isExam?"📝 اختبارات مرقمة":"🎯 تدريبات مرقمة",(isExam?"اختبار":"تدريب")+" 1 إلى 30 · كل واحد 20 سؤالًا · اضغط الرقم للبدء")}
+  $("#app").innerHTML=`${topBar(isExam?"📝 اختبارات":"🎯 تدريبات",(isExam?"اختبار":"تدريب")+" 1 إلى 30 · كل واحد 20 سؤالًا · اضغط الرقم للبدء")}
   <button class="bigbtn ghost" onclick="typesSection('${kind}')">${isExam?"🧪 اختبارات حسب النوع":"🎯 تدريبات حسب النوع"} (16 نوعًا)</button>
   <div class="setgrid">${sets.map(set=>{const b=bestResult(set.title);
     return `<button class="setbtn${b?" done":""}" onclick="startSet('${kind}',${set.number})"><span>${set.number}</span>${b?`<span class="score">⭐ ${b.score}/${b.total}</span>`:""}</button>`}).join("")}</div>
@@ -1082,7 +1082,7 @@ function typesSection(kind){
   };
   $("#app").innerHTML=`${topBar(isExam?"🧪 اختبارات حسب النوع":"🎯 تدريبات حسب النوع",
     "اختاري نوع السؤال واتدربي عليه لوحده · الافتراضي "+def+" أسئلة")}
-  <button class="bigbtn ghost" onclick="setsSection('${kind}')">${isExam?"📝 الاختبارات المرقمة 1–30":"🎯 التدريبات المرقمة 1–30"} (مخلوطة)</button>
+  <button class="bigbtn ghost" onclick="setsSection('${kind}')">${isExam?"📝 الاختبارات 1–30":"🎯 التدريبات 1–30"} (مخلوطة)</button>
   <div class="typegrid">
   ${TYPE_META.map(m=>card(m[0],m[1],m[2],m[3],(bank[m[0]]||[]).length)).join("")}
   ${custom.length?card("custom","أسئلة ولي الأمر","👨‍👩‍👧","أسئلة عملها ولي الأمر مخصوص",custom.length,true):""}
