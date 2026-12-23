@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.9</title>
-<meta name="german-version" content="3.9">
+<title>كتاب تدريبات ألماني الاحترافي v4.0</title>
+<meta name="german-version" content="4.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -234,6 +234,22 @@ body[data-theme="dark"] .setbtn .score{background:#2e2413;color:#fbbf24}
   padding:14px 16px;margin:0 0 16px;font-size:18px;font-weight:800;text-align:center;line-height:1.6}
 body[data-theme="dark"] .printsummary{background:#14332e;color:#e8f2ef}
 .keyrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+
+/* v4.0 حوارات طويلة وكتابة بلا اختيارات وطباعة توصيل */
+.dialogue-long{direction:ltr;text-align:left;background:#fffdf7;border:3px solid #f0dfc0;border-radius:18px;padding:14px 16px;margin:12px 0;font-size:21px;line-height:1.75;font-weight:700;color:#173a3a}
+.dialogue-long .bank{text-align:center;font-size:19px;margin-bottom:10px}
+.dialogue-long .dlg-line{margin:4px 0}
+.dialogue-long input{width:150px;max-width:55%;font:inherit;font-size:20px;padding:4px 8px;border:0;border-bottom:4px dotted #0f766e;background:transparent;text-align:center;color:#173a3a}
+body[data-theme="dark"] .dialogue-long{background:#1b2f2b;border-color:#2c4a44;color:#e8f2ef}
+body[data-theme="dark"] .dialogue-long input{color:#e8f2ef}
+.print-match{display:grid;grid-template-columns:1fr 1fr;gap:4mm 18mm;direction:ltr;margin:2mm 0}
+.print-match .pm-col{display:flex;flex-direction:column;gap:2mm}
+.print-match .pm-row{display:flex;align-items:center;gap:3mm;min-height:13mm;font-weight:800}
+.print-match img{width:14mm;height:11mm;object-fit:contain}
+.print-match .pm-box{width:5mm;height:5mm;border:1.5px solid #333;display:inline-block}
+.print-dialogue{direction:ltr;text-align:left;line-height:1.55;font-weight:700;margin:2mm 0}
+.print-dialogue .bank{text-align:center;margin-bottom:1.5mm}
+.ux-q{break-inside:avoid}
 </style>
 <style>
 /* ===== v3.0 ===== */
@@ -494,7 +510,7 @@ body[data-theme="dark"] .segbtn.sel{background:#14332e;color:#5eead4}
 <script>
 /* تحديث ذاتي: فحص نسخة أحدث عند الفتح وإعادة تحميل واحدة بس */
 (function(){
-  var APP_VERSION="3.1";
+  var APP_VERSION="4.0";
   window.GERMAN_APP_VERSION=APP_VERSION;
   function newer(a,b){var x=a.split(".").map(Number),y=b.split(".").map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false;}return false;}
   async function clearGermanCache(){
@@ -705,7 +721,7 @@ const UX=(()=>{
   function buildPrintHTML(o){
     o=o||{};const qs=o.questions||[];
     const qHTML=qs.map((q,i)=>{
-      const opts=(q.options&&q.options.length)
+      const opts=q.html?q.html:(q.options&&q.options.length)
         ?`<div class="ux-opts">${q.options.map(op=>`<label><span class="box"></span>${esc(op)}</label>`).join("")}</div>`
         :`<div class="ux-answerline"></div>`;
       return `<div class="ux-q"><div class="ux-qhead">${i+1}. <span class="ux-qprompt">${esc(q.prompt||"")}</span></div>
@@ -756,6 +772,44 @@ const IMAGES=(()=>{const D=["data:image/webp;base64,UklGRpoUAABXRUJQVlA4WAoAAAAQ
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function derange(a,orig){
+  a=a.slice();orig=(orig||a).slice();
+  if(a.length<2)return a;
+  for(let t=0;t<200;t++){const b=shuffle(a);if(b.every((x,i)=>x!==orig[i]))return b}
+  return a.slice(1).concat(a[0]);
+}
+function hashCode(str){let h=0;for(const c of String(str))h=(h*31+c.charCodeAt(0))>>>0;return h}
+const LONG_DIALOGS=[
+ {bank:["Guten Morgen","Ich heiße Lili","Tschüss","Guten Abend","Super"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie heißt du ?"],["B",null,", und du ?"],["A","Ich heiße Sara ."],["B","Tschüss , Sara !"],["A",null," !"]],answers:["Guten Morgen","Ich heiße Lili","Tschüss"]},
+ {bank:["Guten Tag","Super","Auf Wiedersehen","Gute Nacht","Hallo"],lines:[["A","Hallo !"],["B",null," !"],["A","Guten Tag !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Auf Wiedersehen !"],["A",null," !"]],answers:["Hallo","Guten Tag","Super","Auf Wiedersehen"]},
+ {bank:["Guten Abend","gut","Tschüss","Guten Morgen","schlecht"],lines:[["A","Guten Abend !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null,", danke !"],["A","Wie heißt du ?"],["B","Ich heiße Omar ."],["A","Tschüss , Omar !"],["B",null," !"]],answers:["Guten Abend","gut","Tschüss"]},
+ {bank:["Hallo","Ich bin Ali","Super","Tschüss","Gute Nacht"],lines:[["A","Hallo !"],["B",null," !"],["A","Wer bist du ?"],["B",null," ."],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Tschüss !"],["A",null," !"]],answers:["Hallo","Ich bin Ali","Super","Tschüss"]},
+ {bank:["Guten Morgen","Super","Ich heiße Sara","Auf Wiedersehen","Guten Abend"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Wie heißt du ?"],["A",null," ."],["B","Auf Wiedersehen !"],["A",null," !"]],answers:["Guten Morgen","Super","Ich heiße Sara","Auf Wiedersehen"]},
+ {bank:["Gute Nacht","Hallo","gut","Tschüss","Guten Tag"],lines:[["A","Hallo !"],["B",null," !"],["A","Guten Tag !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null,", danke !"],["A","Gute Nacht !"],["B",null," !"],["A","Tschüss !"],["B",null," !"]],answers:["Hallo","Guten Tag","gut","Gute Nacht","Tschüss"]}
+];
+function longDialogFor(q){return LONG_DIALOGS[hashCode(q.id||q.shown||"dlg")%LONG_DIALOGS.length]}
+function dialogueHTML(q,forPrint){
+  const d=longDialogFor(q);let bi=0;
+  const bank=derange(d.bank,d.answers.concat(d.bank.filter(x=>!d.answers.includes(x))));
+  const lines=d.lines.map(ln=>{
+    if(ln[1]!==null)return `<div class="${forPrint?"":"dlg-line"}">${ln[0]} : ${esc(ln[1])}</div>`;
+    const i=bi++;
+    return `<div class="${forPrint?"":"dlg-line"}">${ln[0]} : ${forPrint?".".repeat(30):`<input class="dlg-in" data-i="${i}" autocomplete="off" aria-label="dialog ${i+1}">`}${esc(ln[2]||"")}</div>`;
+  }).join("");
+  return `<div class="${forPrint?"print-dialogue":"dialogue-long"}"><div class="bank">Ergänze den Dialog ! ( ${bank.map(esc).join(" - ")} )</div>${lines}</div>`;
+}
+function checkDialogue(){
+  if(S.answered)return;const q=S.qs[S.idx],d=longDialogFor(q);
+  const vals=[...document.querySelectorAll(".dlg-in")].map(x=>x.value.trim().toLowerCase().replace(/[.!]$/,""));
+  const ok=d.answers.every((a,i)=>vals[i]===a.toLowerCase());
+  if(ok)correct(q);else wrong(q,d.answers.join(" · "));
+}
+function checkLettersText(){
+  if(S.answered)return;const q=S.qs[S.idx];
+  const v=($("#v2text").value||"").trim();
+  const acc=[String(q.answer),String(q.word||"")].map(a=>a.toLowerCase());
+  if(acc.includes(v.toLowerCase()))correct(q);else wrong(q,String(q.answer));
+}
 function speak(text){try{if(window.UX&&UX.settings&&!UX.settings().sound)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 function imgHTML(slug,label){const src=IMAGES[slug];return src?`<img src="${src}" alt="${esc(label||slug)}">`:`<div class="placeholder" data-img="${esc(slug)}">${esc(label||slug)}</div>`}
 const TITLES={choice:["Wähle die richtige Antwort","اختار الإجابة الصح"],match:["Verbinde das passende Bild mit dem passenden Wort","وصّل الصورة بالكلمة: اضغط الصورة وبعدين الكلمة"],complete:["Fülle die Lücken aus","كمّل الحروف الناقصة"],write:["Schreibe die Wörter auf","رتّب الحروف واكتب الكلمة"],true_false:["Richtig (✓) oder falsch (X)?","الكلمة دي صح على الصورة؟"]};
@@ -773,7 +827,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.9</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 4.0</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -883,7 +937,7 @@ function renderChoice(q){
 }
 function renderMatch(q){
   const pairs=Object.entries(q.answer);S.pairs=pairs;
-  const words=shuffle(pairs.map(p=>p[1]));
+  const words=derange(pairs.map(p=>p[1]));
   return `<div class="match" id="matchbox"><svg class="lines" id="lines"></svg>
   <div class="col">${pairs.map((p,i)=>`<button class="pic" id="pic${i}" onclick="pickPic(${i})">${imgHTML(p[0],p[0])}</button>`).join("")}</div>
   <div class="col">${words.map(w=>`<button class="wbtn" data-word="${esc(w)}" onclick="pickWord(this)">${esc(w)}</button>`).join("")}</div></div>`;
@@ -892,12 +946,12 @@ function renderLetters(q){
   const ans=String(q.answer);
   const missing=q.type==="write"?ans.split("").map((c,i)=>i).filter(i=>ans[i]!==" "):(q.missing||[0]);
   S.missing=missing;S.ans=ans;
-  const letters=shuffle(missing.map(i=>ans[i]));
   return `<div style="text-align:center">${soundBtn(speakText(q))}</div>
   <div class="bigpic">${imgHTML(q.slug,q.slug)}</div>
   ${q.word?`<div class="german">${esc(q.word.replace(new RegExp(ans+"$"),"…"))}</div>`:""}
   <div class="slots">${ans.split("").map((c,i)=>c===" "?`<div style="width:20px"></div>`:missing.includes(i)?`<div class="slot" id="slot${i}" onclick="clearSlot(${i})"></div>`:`<div class="slot fixed">${esc(c)}</div>`).join("")}</div>
-  <div class="tiles">${letters.map((c,i)=>`<button class="tile" id="tile${i}" onclick="pickTile(${i},'${esc(c)}')">${esc(c)}</button>`).join("")}</div>`;
+  <input class="textin" id="v2text" autocomplete="off" placeholder="✏️">
+  <div style="height:14px"></div><button class="bigbtn train" onclick="checkLettersText()">تمام ✓</button>`;
 }
 function renderTF(q){
   return `<div style="text-align:center">${soundBtn(speakText(q))}</div>
@@ -1012,7 +1066,7 @@ function renderV2(q){
   }
   if(t==="match"){
     S.pairs=Object.entries(q.answer);
-    const words=shuffle(S.pairs.map(p=>p[1]));
+    const words=derange(S.pairs.map(p=>p[1]));
     return `<div class="match" id="matchbox"><svg class="lines" id="lines"></svg>
     <div class="col">${S.pairs.map((p,i)=>`<button class="pic" id="pic${i}" onclick="pickPic(${i})">${imgHTML(p[0],p[0])}</button>`).join("")}</div>
     <div class="col">${words.map(w=>`<button class="wbtn" data-word="${esc(w)}" onclick="pickWord(this)">${esc(w)}</button>`).join("")}</div></div>`;
@@ -1027,7 +1081,10 @@ function renderV2(q){
     <div class="tiles">${q.options.map((c,i)=>`<button class="tile" style="width:auto;min-width:64px;padding:0 10px" id="vtile${i}" onclick="pickV2Tile(${i})">${esc(c)}</button>`).join("")}</div>
     <button class="bigbtn ghost" onclick="clearV2Tiles()">امسح وابدأ تاني</button>`;
   }
-  if(t==="free_write"||t==="name_write"||t==="dialogue_write"||t==="free_name_write"||t==="custom_write"){
+  if(t==="dialogue"){
+    return `${dialogueHTML(q,false)}<button class="bigbtn train" onclick="checkDialogue()">تمام ✓</button>`;
+  }
+  if(t==="free_write"||t==="name_write"||t==="dialogue_write"||t==="free_name_write"||t==="custom_write"||t==="first_letter"||t==="last_letter"||t==="complete_letter"){
     return `${v2img(q)}${q.shown?`<div class="german">${esc(q.shown)}</div>`:""}
     <input class="textin" id="v2text" autocomplete="off" placeholder="اكتب هنا ✏️">
     <div style="height:14px"></div><button class="bigbtn train" onclick="checkV2Text()">تمام ✓</button>`;
@@ -1064,15 +1121,29 @@ function checkV2Text(){
 }
 function printQuestions(qs){
   return qs.map(q=>{
-    const stimulus=q.shown||q.shownWord||((q.type==="letter_count"||q.type==="choice_picture")?q.printed:"")||"";
+    const stimulus=q.shown||q.shownWord||((q.type==="choice_picture")?q.printed:"")||"";
     let answer=q.answer;
     if(answer&&typeof answer==="object")answer=Object.values(answer);
     else if(answer==null)answer="(إجابة حرة)";
     else if(q.slug&&answer===q.slug&&q.printed)answer=q.printed;
-    return {prompt:((q.promptDe||q.prompt||"")+" "+stimulus).trim(),
-    options:q.optionWords||(Array.isArray(q.options)&&q.options.length?q.options:null),
-    answer:answer,
-    image:q.slug?IMAGES[q.slug]||null:null};
+    let html=null,options=null,image=q.slug?IMAGES[q.slug]||null:null;
+    if(q.type==="match"&&q.answer&&typeof q.answer==="object"){
+      const pairs=Object.entries(q.answer);
+      const words=derange(pairs.map(p=>p[1]));
+      html=`<div class="print-match"><div class="pm-col">${pairs.map(p=>`<div class="pm-row">${IMAGES[p[0]]?`<img src="${IMAGES[p[0]]}" alt="">`:""}<span class="pm-box"></span></div>`).join("")}</div><div class="pm-col">${words.map(w=>`<div class="pm-row"><span class="pm-box"></span><span>${esc(w)}</span></div>`).join("")}</div></div>`;
+      image=null;
+    }else if(q.type==="dialogue"){
+      html=dialogueHTML(q,true);image=null;answer=longDialogFor(q).answers;
+    }else if(["first_letter","last_letter","complete_letter","free_write","name_write","complete","write"].includes(q.type)){
+      options=null;
+    }else if(q.type==="order_letters"||q.type==="word_order"){
+      const parts=String(q.answer).split(q.type==="word_order"?" ":"");
+      options=derange(q.options&&q.options.length?q.options:parts,parts);
+    }else{
+      options=q.optionWords||(Array.isArray(q.options)&&q.options.length?q.options:null);
+    }
+    return {prompt:((q.promptDe||q.prompt||"")+" "+(q.type==="dialogue"?"":stimulus)).trim(),
+    options:options,html:html,answer:answer,image:image};
   });
 }
 function printSet(kind,n,withAnswers){document.body.classList.toggle("print-color",!!PK.color);document.body.classList.toggle("print-bw",!PK.color);
@@ -1096,10 +1167,14 @@ const SCHOOL_TESTS=[
  {n:8,range:"Alles (A bis Review)",ar:"الكل من A إلى المراجعة",lessons:["A-B","C-D","E-F","G-H","I-J","K-L","M-N","O-P","Q-R","S-T","U-V-W","X-Y-Z","Ä-Ö-Ü-ß","Aussprache","Begrüßungen und Dialog","Review"]}
 ];
 const SCHOOL_DIALOGS=[
- {bank:["Tschüss","Super","Guten Tag"],lines:[["A","Guten Tag !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Tschüss !"],["A",null," !"]],answers:["Guten Tag","Super","Tschüss"]},
- {bank:["Guten Morgen","gut","Auf Wiedersehen"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null,", danke !"],["A","Auf Wiedersehen !"],["B",null," !"]],answers:["Guten Morgen","gut","Auf Wiedersehen"]},
- {bank:["Guten Abend","Super","Gute Nacht"],lines:[["A","Guten Abend !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Gute Nacht !"],["B",null," !"]],answers:["Guten Abend","Super","Gute Nacht"]},
- {bank:["Hallo","schlecht","Tschüss"],lines:[["A","Hallo !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null," ."],["A","Tschüss !"],["B",null," !"]],answers:["Hallo","schlecht","Tschüss"]}
+ {bank:["Tschüss","Super","Guten Tag","Hallo","Gute Nacht"],lines:[["A","Guten Tag !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Tschüss !"],["A",null," !"]],answers:["Guten Tag","Super","Tschüss"]},
+ {bank:["Guten Morgen","gut","Auf Wiedersehen","Hallo","Tschüss"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null,", danke !"],["A","Wie heißt du ?"],["B","Ich heiße Lili ."],["A","Auf Wiedersehen !"],["B",null," !"]],answers:["Guten Morgen","gut","Auf Wiedersehen"]},
+ {bank:["Guten Abend","Super","Gute Nacht","Hallo","Tschüss"],lines:[["A","Hallo !"],["B",null," !"],["A","Guten Abend !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Gute Nacht !"],["B",null," !"]],answers:["Hallo","Guten Abend","Super","Gute Nacht"]},
+ {bank:["Hallo","schlecht","Tschüss","Guten Tag","Super"],lines:[["A","Hallo !"],["B",null," !"],["A","Guten Tag !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null," ."],["A","Tschüss !"],["B",null," !"]],answers:["Hallo","Guten Tag","schlecht","Tschüss"]},
+ {bank:["Guten Morgen","Ich heiße Lili","Tschüss","Guten Abend","Super"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie heißt du ?"],["B",null,", und du ?"],["A","Ich heiße Sara ."],["B","Tschüss , Sara !"],["A",null," !"]],answers:["Guten Morgen","Ich heiße Lili","Tschüss"]},
+ {bank:["Hallo","Ich bin Ali","Super","Tschüss","Gute Nacht"],lines:[["A","Hallo !"],["B",null," !"],["A","Wer bist du ?"],["B",null," ."],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Tschüss !"],["A",null," !"]],answers:["Hallo","Ich bin Ali","Super","Tschüss"]},
+ {bank:["Gute Nacht","Hallo","gut","Tschüss","Guten Tag"],lines:[["A","Hallo !"],["B",null," !"],["A","Guten Tag !"],["B",null," !"],["A","Wie geht es dir ?"],["B",null,", danke !"],["A","Gute Nacht !"],["B",null," !"],["A","Tschüss !"],["B",null," !"]],answers:["Hallo","Guten Tag","gut","Gute Nacht","Tschüss"]},
+ {bank:["Guten Morgen","Super","Ich heiße Sara","Auf Wiedersehen","Guten Abend"],lines:[["A","Guten Morgen !"],["B",null," !"],["A","Wie geht's dir ?"],["B",null,", und dir ?"],["A","Es geht ."],["B","Wie heißt du ?"],["A",null," ."],["B","Auf Wiedersehen !"],["A",null," !"]],answers:["Guten Morgen","Super","Ich heiße Sara","Auf Wiedersehen"]}
 ];
 function schoolSeedRand(seed){let x=seed*2654435761%4294967296;return()=>{x=(x*1664525+1013904223)%4294967296;return x/4294967296}}
 function schoolShuffle(a,rand){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -1150,7 +1225,7 @@ function schoolTest(n){
   const was=words.slice(8,11);
   const dialog=SCHOOL_DIALOGS[(n-1)%SCHOOL_DIALOGS.length];
   return {t,verbinde,ergaenze,was,dialog,
-    verbindeImgs:schoolShuffle(verbinde,rand),
+    verbindeImgs:(()=>{let a=schoolShuffle(verbinde,rand);let t=0;while(a.some((w,i)=>w===verbinde[i])&&t++<200)a=schoolShuffle(verbinde,rand);if(a.some((w,i)=>w===verbinde[i]))a=a.slice(1).concat(a[0]);return a})(),
     title:"اختبار مدرسي "+n+" ("+t.ar+")"};
 }
 function schoolQuestions(n){
@@ -1173,7 +1248,7 @@ function schoolQuestions(n){
     qs.push({id:"school-"+n+"-dlg"+i,type:"dialogue",v2:1,lesson:"Begrüßungen und Dialog",word:"",printed:"",slug:"",
       promptAr:"أكملي الحوار",promptDe:"Ergänze den Dialog !",
       options:schoolShuffle(st.dialog.bank,schoolSeedRand(n*17+i)),answer:a,
-      shown:(prev?prev[0]+": "+prev[1]:"")+"  →  "+ln[0]+": ........"+(ln[2]||""),
+      shown:st.dialog.lines.map((x,j)=>x[0]+": "+(j===i?"........"+(x[2]||""):x[1]===null?"........"+(x[2]||""):x[1])).join("  ·  "),
       speak:a});
   });
   return qs;
@@ -1455,7 +1530,7 @@ const TYPE_META=[
  ["listen_choose","اسمع واختر","👂","اسمع الكلمة واخترها"],
  ["article_choice","اختر الأداة","📌","Der ولا Die ولا Das؟"],
  ["order_letters","ترتيب حروف","🔤","رتّب الحروف وكوّن الكلمة"],
- ["free_write","كتابة","✍️","اكتب الكلمة بنفسك"],
+ ["free_write","كتابة","✍️","اكتب الكلمة"],
  ["first_letter","أول حرف","1️⃣","ما أول حرف في الكلمة؟"],
  ["last_letter","آخر حرف","🔚","ما آخر حرف في الكلمة؟"],
  ["odd_one_out","الكلمة المختلفة","🎈","ما الكلمة المختلفة؟"],
@@ -1491,6 +1566,89 @@ function typeBank(){
   }
   DATA.lessons.forEach(l=>{l.questions=l.questions.filter(q=>q.type!=="letter_count")});
 })();
+/* v4.0 كل تعديلات PDF في التطبيق: أصعب، كتابة بلا اختيارات، توصيل متلخبط */
+(function hardenAll(){
+  const bankMap={};
+  const addW=(slug,printed)=>{if(slug&&printed&&/^(Der|Die|Das) /.test(printed)&&!bankMap[slug])bankMap[slug]=printed};
+  const collect=q=>{addW(q.slug,q.printed);(q.options||[]).forEach((o,i)=>{if(q.optionWords)addW(o,q.optionWords[i])});if(q.answer&&typeof q.answer==="object")Object.entries(q.answer).forEach(([k,v])=>addW(k,v))};
+  SETS.exams.concat(SETS.practices).forEach(set=>set.questions.forEach(collect));
+  DATA.lessons.forEach(l=>l.questions.forEach(collect));
+  const words=Object.entries(bankMap).map(([slug,printed])=>({slug,printed,art:printed.split(" ")[0],noun:printed.split(" ").slice(1).join(" ")}));
+  const sim=(a,b)=>{
+    let sc=0;if(a.art===b.art)sc+=10;
+    if(a.noun[0]===b.noun[0])sc+=4;
+    if(a.noun.slice(-1)===b.noun.slice(-1))sc+=3;
+    sc-=Math.abs(a.noun.length-b.noun.length);
+    const setB=new Set(b.noun.toLowerCase());
+    sc+=a.noun.toLowerCase().split("").filter(c=>setB.has(c)).length;
+    return sc;
+  };
+  const closest=(target,n,filter)=>{
+    return words.filter(w=>w.printed!==target.printed&&(!filter||filter(w)))
+      .sort((x,y)=>sim(target,y)-sim(target,x)||x.printed.localeCompare(y.printed)).slice(0,n);
+  };
+  const wrongArt=art=>["Der","Die","Das"].filter(a=>a!==art)[hashCode(art)%2];
+  const all=[];
+  SETS.exams.concat(SETS.practices).forEach(set=>set.questions.forEach(q=>all.push(q)));
+  DATA.lessons.forEach(l=>l.questions.forEach(q=>all.push(q)));
+  for(const q of all){
+    if(["first_letter","last_letter","complete_letter","free_write"].includes(q.type)){
+      q.options=[];q.accepted=[String(q.answer).toLowerCase()];
+    }
+    if(q.type==="order_letters"||q.type==="word_order"){
+      const parts=String(q.answer).split(q.type==="word_order"?" ":"");
+      q.options=derange(parts,parts);
+    }
+    if(q.type==="match"&&q.answer&&typeof q.answer==="object"){
+      const pairs=Object.entries(q.answer);
+      q.optionWords=derange(pairs.map(p=>p[1]));
+      q.options=derange(pairs.map(p=>p[0]));
+    }
+    if(q.type==="choice_picture"&&bankMap[q.answer]){
+      const target=words.find(w=>w.slug===q.answer);
+      const ds=closest(target,3,w=>w.art===target.art);
+      const opts=derange([target].concat(ds),[target].concat(ds));
+      q.options=opts.map(w=>w.slug);q.optionWords=opts.map(w=>w.printed);
+    }
+    if(q.type==="listen_choose"&&/^(Der|Die|Das) /.test(q.answer||"")){
+      const target=words.find(w=>w.printed===q.answer);
+      if(target){const ds=closest(target,3,w=>w.art===target.art).map(w=>w.printed);
+        q.options=derange([q.answer].concat(ds),[q.answer].concat(ds));}
+    }
+    if(q.type==="odd_one_out"&&/^(Der|Die|Das) /.test(q.answer||"")){
+      const target=words.find(w=>w.printed===q.answer);
+      if(target){
+        const otherArt=["Der","Die","Das"].find(a=>a!==target.art);
+        const ds=closest(target,3,w=>w.art===otherArt);
+        const opts=derange([target].concat(ds),[target].concat(ds));
+        q.options=opts.map(w=>w.printed);q.optionSlugs=opts.map(w=>w.slug);
+      }
+    }
+    if(q.type==="choice"&&bankMap[q.answer]){
+      const target=words.find(w=>w.slug===q.answer);
+      if(target){const ds=closest(target,3,w=>w.art===target.art);
+        q.options=derange([target].concat(ds),[target].concat(ds)).map(w=>w.slug);}
+    }
+    if(q.type==="true_false_picture"&&q.answer==="×"&&/^(Der|Die|Das) /.test(q.printed||"")){
+      const noun=q.printed.split(" ").slice(1).join(" ");
+      q.shownWord=wrongArt(q.printed.split(" ")[0])+" "+noun;
+      q.shown=q.shownWord;
+    }
+    if(q.type==="article_true_false"&&q.answer==="×"&&/^(Der|Die|Das) /.test(q.printed||"")){
+      const noun=q.printed.split(" ").slice(1).join(" ");
+      q.shown=wrongArt(q.printed.split(" ")[0])+" "+noun;
+    }
+    if(q.type==="true_false"&&q.answer===false&&bankMap[q.slug]){
+      const printed=bankMap[q.slug];
+      q.word=wrongArt(printed.split(" ")[0])+" "+printed.split(" ").slice(1).join(" ");
+    }
+    if(q.type==="dialogue"&&Array.isArray(q.options)){
+      const extras=["Guten Tag.","Hallo.","Super.","Gute Nacht."].filter(x=>!q.options.includes(x)).slice(0,2);
+      q.options=derange(q.options.concat(extras),q.options.concat(extras));
+    }
+  }
+})();
+
 function customQuestions(){
   try{return JSON.parse(localStorage.getItem("german-workbook-v3-custom")||"[]")}catch(e){return[]}
 }
