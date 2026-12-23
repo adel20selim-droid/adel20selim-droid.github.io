@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.5</title>
-<meta name="german-version" content="3.5">
+<title>كتاب تدريبات ألماني الاحترافي v3.6</title>
+<meta name="german-version" content="3.6">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,7 +269,7 @@ body[data-theme="dark"] .childcard.karma{background:#2e2413}
 .typecard b{font-size:19px;line-height:1.3}
 .typecard small{font-size:14px;color:#5b6b6b;line-height:1.5}
 
-/* ===== v3.5 معاينة الطباعة وطباعة الكل ===== */
+/* ===== v3.6 معاينة الطباعة وطباعة الكل ===== */
 .printpreview{background:#fff;color:#000;border:3px solid #e7ddc4;border-radius:18px;padding:18px 14px;margin:12px 0;box-shadow:0 6px 18px rgba(90,60,10,.10);text-align:right}
 .printpreview .ux-sheet h1{font-size:21px;text-align:center;margin:0 0 8px;color:#173a3a}
 .printpreview .sheetlogo{text-align:center}
@@ -292,7 +292,7 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
 .allgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 20px}
 @media print{.ux-unit{break-before:page}.ux-unit:first-child{break-before:auto}}
 
-/* ===== v3.5 ورقة الاختبار المدرسي: صفحة واحدة مليانة أبيض وأسود ===== */
+/* ===== v3.6 ورقة الاختبار المدرسي: صفحة واحدة مليانة أبيض وأسود ===== */
 .school-sheet{background:#fff;color:#000;text-align:left;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
 .school-head{background:#000;color:#fff;text-align:center;font-weight:800;font-size:15px;line-height:1.35;padding:6px 8px;border-radius:4px}
 .school-meta{display:flex;gap:6px;margin:8px 0 4px;font-size:12px;font-weight:700}
@@ -324,7 +324,7 @@ body[data-theme="dark"] .unitrow{background:#1b2f2b;border-color:#2c4a44;color:#
   .school-dlg{font-size:12pt;line-height:1.65}
 }
 
-/* ===== v3.5 طباعة أبيض وأسود إجباري وتضييق الأسئلة ===== */
+/* ===== v3.6 طباعة أبيض وأسود إجباري وتضييق الأسئلة ===== */
 /* المعاينة على الشاشة أبيض وأسود زي ما هتتطبع بالضبط */
 .printpreview{filter:grayscale(1) contrast(1.06);border-color:#bbb;padding:12px 10px}
 .printpreview .ux-sheet h1{font-size:18px;color:#000;margin:0 0 4px}
@@ -699,7 +699,7 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.5</div></div>${UX.toolbarHTML()}
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.6</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
   <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
   
@@ -708,8 +708,8 @@ function home(){
     <button class="dashcard accent" onclick="lessonsSection()"><span class="ic">📚</span><b>الدروس</b><small>${DATA.lessons.length} درسًا · ${DATA.counts.shown} سؤالًا<br>كلمات ونطق وتدريب وامتحان لكل درس</small><span class="go">افتح الدروس ←</span></button>
     <button class="dashcard" onclick="setsSection('exam')"><span class="ic">📝</span><b>اختبارات</b><small>اختبار 1 إلى 30<br>كل اختبار 20 سؤالًا${doneCount("exam")?`<br>خلصت ${doneCount("exam")} من 30 ⭐`:""}</small><span class="go">افتح الاختبارات ←</span></button>
     <button class="dashcard" onclick="setsSection('practice')"><span class="ic">🎯</span><b>تدريبات</b><small>تدريب 1 إلى 30<br>كل تدريب 20 سؤالًا${doneCount("practice")?`<br>خلصت ${doneCount("practice")} من 30 ⭐`:""}</small><span class="go">افتح التدريبات ←</span></button>
-    <button class="dashcard" onclick="typesSection('practice')"><span class="ic">🧩</span><b>تدريبات حسب النوع</b><small>16 نوع سؤال<br>توصيل، حروف، صورة، حوار…</small><span class="go">اختار النوع ←</span></button>
-    <button class="dashcard" onclick="typesSection('exam')"><span class="ic">🧪</span><b>اختبارات حسب النوع</b><small>16 نوع سؤال<br>اختبار 10 أو 20 من نوع واحد</small><span class="go">اختار النوع ←</span></button>
+    <button class="dashcard" onclick="typesSection('practice')"><span class="ic">🧩</span><b>تدريبات حسب النوع</b><small>15 نوع سؤال<br>توصيل، حروف، صورة، حوار…</small><span class="go">اختار النوع ←</span></button>
+    <button class="dashcard" onclick="typesSection('exam')"><span class="ic">🧪</span><b>اختبارات حسب النوع</b><small>15 نوع سؤال<br>اختبار 10 أو 20 من نوع واحد</small><span class="go">اختار النوع ←</span></button>
     <button class="dashcard amber" onclick="startMixed()"><span class="ic">🏆</span><b>امتحان مخلوط</b><small>20 سؤالًا من كل الدروس<br>تحدي سريع من الكل</small><span class="go">ابدأ الامتحان ←</span></button>
     <button class="dashcard" onclick="familyScreen()"><span class="ic">👨‍👩‍👧</span><b>العيلة والمزامنة</b><small>${familyCode()?"كود العيلة شغال · النتائج بتتزامن":"كود عيلة وولي أمر وأسئلة مخصوصة"}</small><span class="go">افتح العيلة ←</span></button>
     <button class="dashcard" onclick="printPicker()"><span class="ic">🖨️</span><b>الطباعة</b><small>اطبع اختبارًا أو تدريبًا أو درسًا كاملًا<br>ورقة أسئلة A4</small><span class="go">افتح الطباعة ←</span></button>
@@ -741,7 +741,7 @@ function setsSection(kind){
   <div class="sec">📝 اختبارات الكتاب</div>`:"";
   $("#app").innerHTML=`${topBar(isExam?"📝 اختبارات":"🎯 تدريبات",(isExam?"اختبار":"تدريب")+" 1 إلى 30 · كل واحد 20 سؤالًا · اضغط الرقم للبدء")}
   ${schoolHTML}
-  <button class="bigbtn ghost" onclick="typesSection('${kind}')">${isExam?"🧪 اختبارات حسب النوع":"🎯 تدريبات حسب النوع"} (16 نوعًا)</button>
+  <button class="bigbtn ghost" onclick="typesSection('${kind}')">${isExam?"🧪 اختبارات حسب النوع":"🎯 تدريبات حسب النوع"} (15 نوعًا)</button>
   <div class="setgrid">${sets.map(set=>{const b=bestResult(set.title);
     return `<button class="setbtn${b?" done":""}" onclick="startSet('${kind}',${set.number})"><span>${set.number}</span>${b?`<span class="score">⭐ ${b.score}/${b.total}</span>`:""}</button>`}).join("")}</div>
   <p style="text-align:center;color:#5b6b6b;font-size:15px">الرقم اللي تحته نجمة خلصته قبل كده، ونتيجتك مكتوبة عليه</p>`;
@@ -1010,7 +1010,7 @@ function printLesson(i,withAnswers){
   UX.printSheet({title:l.name+" — كتاب تدريبات ألماني 🇩🇪",name:UX.askChildName(),withAnswers:withAnswers!==false,questions:printQuestions(l.questions)});
 }
 
-/* ===== v3.5 اختبارات مدرسية زي المدرسة (Deutsch-Wiederholung) ===== */
+/* ===== v3.6 اختبارات مدرسية زي المدرسة (Deutsch-Wiederholung) ===== */
 const SCHOOL_TESTS=[
  {n:1,range:"von A bis H",ar:"من A إلى H",lessons:["A-B","C-D","E-F","G-H"]},
  {n:2,range:"von I bis P",ar:"من I إلى P",lessons:["I-J","K-L","M-N","O-P"]},
@@ -1363,7 +1363,7 @@ function askExit(){
 }
 function exitToBack(){save();closeModal();S=null;goBack()}
 
-/* ---------- أنواع الأسئلة الـ16 ---------- */
+/* ---------- أنواع الأسئلة الـ15 ---------- */
 const TYPE_META=[
  ["match","توصيل","🧩","وصّل الصورة بالكلمة"],
  ["complete_letter","تكملة حروف","✏️","أكمل الحرف الناقص"],
@@ -1375,7 +1375,6 @@ const TYPE_META=[
  ["free_write","كتابة","✍️","اكتب الكلمة بنفسك"],
  ["first_letter","أول حرف","1️⃣","ما أول حرف في الكلمة؟"],
  ["last_letter","آخر حرف","🔚","ما آخر حرف في الكلمة؟"],
- ["letter_count","عدّ الحروف","🔢","كم حرفًا في الكلمة؟"],
  ["odd_one_out","الكلمة المختلفة","🎈","ما الكلمة المختلفة؟"],
  ["dialogue","حوار","💬","أكمل الحوار"],
  ["article_true_false","الأداة صح / خطأ","⚖️","الأداة دي صح؟"],
@@ -1389,6 +1388,26 @@ function typeBank(){
     for(const q of set.questions){(bank[q.type]=bank[q.type]||[]).push(q)}
   return bank;
 }
+
+/* عدّ الحروف اتشال نهائيًا بأمر عادل: أسئلته بتتبدل بسؤال تاني من نفس الدرس */
+(function purgeLetterCount(){
+  const pool=[];
+  for(const set of SETS.exams.concat(SETS.practices))
+    for(const q of set.questions)if(q.type!=="letter_count")pool.push(q);
+  let k=0;
+  for(const set of SETS.exams.concat(SETS.practices)){
+    const ids=new Set(set.questions.map(q=>q.id));
+    set.questions=set.questions.map(q=>{
+      if(q.type!=="letter_count")return q;
+      let sub=pool.find(x=>x.lesson===q.lesson&&!ids.has(x.id)&&x.type!=="name_write")
+           || pool.find(x=>!ids.has(x.id)&&x.type!=="name_write");
+      const c=Object.assign({},sub,{id:q.id+"-r"});
+      ids.add(c.id);k++;
+      return c;
+    });
+  }
+  DATA.lessons.forEach(l=>{l.questions=l.questions.filter(q=>q.type!=="letter_count")});
+})();
 function customQuestions(){
   try{return JSON.parse(localStorage.getItem("german-workbook-v3-custom")||"[]")}catch(e){return[]}
 }
@@ -1777,11 +1796,11 @@ function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.5</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
+  box.innerHTML=`<b>لعمل شورت كت بأيقونة الدب:</b><br>١. انسخ الرابط اللي تحت وافتحه في متصفح <b>Chrome</b> (مش من جوه التطبيق ده).<br>٢. في Chrome اضغط قائمة ⋮ فوق.<br>٣. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٤. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.<span class="linktext" dir="ltr">https://adel20selim-droid.github.io/german-workbook/?v=3.6</span><button class="copylink" onclick="copyGermanLink(this)">📋 انسخ الرابط</button>`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function copyGermanLink(btn){
-  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.5";
+  const link="https://adel20selim-droid.github.io/german-workbook/?v=3.6";
   let ok=false;
   try{await navigator.clipboard.writeText(link);ok=true;}catch(e){}
   if(!ok){
