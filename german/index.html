@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كتاب تدريبات ألماني الاحترافي v3.1</title>
-<meta name="german-version" content="3.1">
+<title>كتاب تدريبات ألماني الاحترافي v3.2</title>
+<meta name="german-version" content="3.2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="mobile-web-app-capable" content="yes">
@@ -207,7 +207,7 @@ body[data-theme="dark"] .dashcard .ic{background:#14332e;border-color:#2c4a44}
 body[data-theme="dark"] .dashcard.accent{background:#14332e}
 body[data-theme="dark"] .dashcard.amber{background:#2e2413}
 .topbar{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
-.installbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:10px 0;padding:14px 18px;border:3px solid #b45309;border-radius:18px;background:#fff7e6;color:#92400e;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.installbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:76px;margin:12px 0;padding:14px 18px;border:3px solid #0f766e;border-radius:18px;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;font:inherit;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(15,118,110,.35)}.installbtn small{font-size:14px;font-weight:700;opacity:.92}
 .installbtn:active{transform:scale(.99)}
 .installhelp{background:#fff;border:3px solid #f0dfc0;border-radius:18px;padding:14px 16px;margin:0 0 10px;font-size:16px;line-height:1.9;color:#173a3a}
 .installhelp b{color:#0f766e}
@@ -603,9 +603,10 @@ function home(){
   S=null;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(progressKey())||"null")}catch(e){}
   const child=currentChild();
-  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.1</div></div>${UX.toolbarHTML()}
-  <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
+  $("#app").innerHTML=`<div class="hero">${logoHTML(104)}<h1>كتاب تدريبات ألماني</h1><p>أهلًا يا ${child.name} ${child.face} اختاري قسمًا واضغطي عليه للبدء</p><div style="font-size:12px;opacity:.65;margin-top:2px">الإصدار 3.2</div></div>${UX.toolbarHTML()}
   ${installButtonHTML()}
+  <div class="twinbar">${CHILDREN.map(c=>`<button class="twincard ${c.id} ${c.id===child.id?"on":""}" onclick="setChild('${c.id}')"><span class="face">${c.face}</span><b>${c.name}</b><small>⭐ ${childStars(c.id)} نجمة</small><span class="enter">${c.id===child.id?"بتلعب دلوقتي ✓":"ادخلي ←"}</span></button>`).join("")}</div>
+  
   ${saved?`<button class="bigbtn train" onclick="resume()">▶ كمّلي من حيث وقفتي</button>`:""}
   <div class="dash">
     <button class="dashcard accent" onclick="lessonsSection()"><span class="ic">📚</span><b>الدروس</b><small>${DATA.lessons.length} درسًا · ${DATA.counts.shown} سؤالًا<br>كلمات ونطق وتدريب وامتحان لكل درس</small><span class="go">افتح الدروس ←</span></button>
@@ -1472,13 +1473,13 @@ function isGermanAppInstalled(){
 }
 function installButtonHTML(){
   if(isGermanAppInstalled())return "";
-  return `<button class="installbtn" id="installGermanBtn" onclick="installGermanApp()">📲 ثبّت تطبيق الألماني</button><div class="installhelp" id="installGermanHelp" hidden></div>`;
+  return `<button class="installbtn" id="installGermanBtn" onclick="installGermanApp()">📲 ثبّت تطبيق الألماني<small>شورت كت بأيقونة الدب على الشاشة الرئيسية</small></button><div class="installhelp" id="installGermanHelp" hidden></div>`;
 }
 function showInstallHelp(){
   const box=document.getElementById("installGermanHelp");
   if(!box)return;
   box.hidden=false;
-  box.innerHTML=`<b>لتثبيت التطبيق من المتصفح:</b><br>١. اضغط قائمة المتصفح ⋮ فوق.<br>٢. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٣. اضغط «تثبيت»، وهيظهر بأيقونة الدب.`;
+  box.innerHTML=`<b>لتثبيت التطبيق من المتصفح:</b><br>١. اضغط قائمة المتصفح ⋮ فوق.<br>٢. اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».<br>٣. اضغط «تثبيت» أو «إضافة»، وهيظهر شورت كت بأيقونة الدب على الشاشة الرئيسية.`;
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 async function installGermanApp(){
@@ -1512,6 +1513,11 @@ if(navigator.getInstalledRelatedApps){
       const b=document.getElementById("installGermanBtn");if(b)b.remove();
     }
   }).catch(()=>{});
+}
+</script>
+<script>
+if("serviceWorker" in navigator&&location.pathname.startsWith("/german-workbook/")){
+  window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});});
 }
 </script>
 </body>
